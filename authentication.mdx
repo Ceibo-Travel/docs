@@ -37,6 +37,20 @@ Accept: application/json
   by upstream proxies.
 </Warning>
 
+### Call the API from your server
+
+Use your API key only in server-side code: your backend, a serverless
+function, or a script. Don't call `api.ceibo.me` from a web browser.
+
+- A key in front-end code is visible to anyone who opens your site, and
+  every request made with it counts against your account.
+- The API doesn't send CORS headers for third-party origins. A browser
+  `fetch` or XHR from your site fails with a CORS error, even with a
+  valid key.
+
+To show Ceibo data in a web app, have your frontend call your own
+backend, and have your backend call the API with the key.
+
 ### Constraints
 
 - Up to **5 active keys** per account. Revoke unused keys to free a slot.
