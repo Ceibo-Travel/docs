@@ -96,8 +96,8 @@
               }
             }
           },
-          "401": {
-            "$ref": "#/components/responses/Unauthorized"
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
           },
           "429": {
             "$ref": "#/components/responses/RateLimited"
@@ -125,7 +125,7 @@
               }
             }
           },
-          "401": { "$ref": "#/components/responses/Unauthorized" },
+          "403": { "$ref": "#/components/responses/Forbidden" },
           "404": { "$ref": "#/components/responses/NotFound" }
         }
       }
@@ -175,7 +175,7 @@
               }
             }
           },
-          "401": { "$ref": "#/components/responses/Unauthorized" },
+          "403": { "$ref": "#/components/responses/Forbidden" },
           "429": { "$ref": "#/components/responses/RateLimited" }
         }
       }
@@ -237,7 +237,7 @@
             }
           },
           "400": { "$ref": "#/components/responses/BadRequest" },
-          "401": { "$ref": "#/components/responses/Unauthorized" }
+          "403": { "$ref": "#/components/responses/Forbidden" }
         }
       }
     },
@@ -320,7 +320,7 @@
               }
             }
           },
-          "401": { "$ref": "#/components/responses/Unauthorized" },
+          "403": { "$ref": "#/components/responses/Forbidden" },
           "429": { "$ref": "#/components/responses/RateLimited" }
         }
       }
@@ -376,7 +376,7 @@
             }
           },
           "400": { "$ref": "#/components/responses/BadRequest" },
-          "401": { "$ref": "#/components/responses/Unauthorized" },
+          "403": { "$ref": "#/components/responses/Forbidden" },
           "404": { "$ref": "#/components/responses/NotFound" }
         }
       }
@@ -417,7 +417,7 @@
               }
             }
           },
-          "401": { "$ref": "#/components/responses/Unauthorized" }
+          "403": { "$ref": "#/components/responses/Forbidden" }
         }
       }
     },
@@ -443,7 +443,7 @@
               }
             }
           },
-          "401": { "$ref": "#/components/responses/Unauthorized" },
+          "403": { "$ref": "#/components/responses/Forbidden" },
           "404": { "$ref": "#/components/responses/NotFound" }
         }
       }
@@ -505,7 +505,7 @@
               }
             }
           },
-          "401": { "$ref": "#/components/responses/Unauthorized" }
+          "403": { "$ref": "#/components/responses/Forbidden" }
         }
       }
     },
@@ -531,7 +531,7 @@
               }
             }
           },
-          "401": { "$ref": "#/components/responses/Unauthorized" },
+          "403": { "$ref": "#/components/responses/Forbidden" },
           "404": { "$ref": "#/components/responses/NotFound" }
         }
       }
@@ -589,7 +589,7 @@
               }
             }
           },
-          "401": { "$ref": "#/components/responses/Unauthorized" }
+          "403": { "$ref": "#/components/responses/Forbidden" }
         }
       }
     },
@@ -613,7 +613,7 @@
               }
             }
           },
-          "401": { "$ref": "#/components/responses/Unauthorized" },
+          "403": { "$ref": "#/components/responses/Forbidden" },
           "404": { "$ref": "#/components/responses/NotFound" }
         }
       }
@@ -1045,6 +1045,14 @@
           "meta": { "$ref": "#/components/schemas/PaginationMeta" }
         }
       },
+      "GatewayError": {
+        "type": "object",
+        "description": "Body the API gateway returns when it rejects a request before it reaches Ceibo.",
+        "required": ["message"],
+        "properties": {
+          "message": { "type": "string", "example": "Forbidden" }
+        }
+      },
       "Error": {
         "type": "object",
         "required": ["statusCode", "code", "message", "timestamp", "path"],
@@ -1073,11 +1081,11 @@
           }
         }
       },
-      "Unauthorized": {
-        "description": "Missing, malformed, revoked, or unknown API key.",
+      "Forbidden": {
+        "description": "Missing, unknown, or revoked API key, or a path that does not exist (for example, no `/v1` prefix). The gateway rejects the request before it reaches Ceibo, so the body is `{\"message\": \"Forbidden\"}`, not the error envelope.",
         "content": {
           "application/json": {
-            "schema": { "$ref": "#/components/schemas/Error" }
+            "schema": { "$ref": "#/components/schemas/GatewayError" }
           }
         }
       },
