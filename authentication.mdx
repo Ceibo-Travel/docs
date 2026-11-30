@@ -116,11 +116,31 @@ subscription. Tiers gate request volume and rate limits.
 
 ## Errors
 
-Auth failures return a structured error envelope (see
+### Public API (`api.ceibo.me`)
+
+The gateway checks the key before the request reaches Ceibo. A request
+with no `x-api-key` header, or with an unknown or revoked key, gets
+`403 Forbidden` with this body, not the structured error envelope:
+
+```json
+{ "message": "Forbidden" }
+```
+
+| Status | Cause |
+| --- | --- |
+| `403` | Missing, unknown, or revoked API key |
+| `429` | Tier quota or burst limit exceeded |
+
+A `403` with a valid key usually means the path is wrong, for example
+a missing `/v1` prefix.
+
+### Developer dashboard endpoints
+
+Dashboard endpoints return the structured error envelope (see
 [API reference / Errors](/api-reference/introduction#errors)):
 
 | Status | Code | Cause |
 | --- | --- | --- |
-| `401` | `UNAUTHORIZED` | Missing, malformed, revoked, or unknown key/JWT |
+| `401` | `UNAUTHORIZED` | Missing, malformed, expired, or revoked JWT |
 | `403` | `FORBIDDEN` | Authenticated but not allowed (e.g. anonymous user attempting key management) |
-| `429` | `RATE_LIMIT_EXCEEDED` | Tier quota or burst limit exceeded |
+| `429` | `RATE_LIMIT_EXCEEDED` | Rate limit exceeded |

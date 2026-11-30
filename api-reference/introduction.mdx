@@ -90,13 +90,20 @@ The API returns a structured error envelope on any non-2xx response:
 | Status | Code | When |
 | --- | --- | --- |
 | `400` | `VALIDATION_ERROR` | Body or query failed schema validation |
-| `401` | `UNAUTHORIZED` | Missing, revoked, or unknown API key |
-| `403` | `FORBIDDEN` | Key is valid but not allowed for this resource |
+| `401` | `UNAUTHORIZED` | Missing or invalid JWT (developer dashboard endpoints) |
+| `403` | `FORBIDDEN` | Authenticated but not allowed for this resource |
 | `404` | `NOT_FOUND` | Resource does not exist |
 | `409` | `CONFLICT` | Uniqueness conflict (e.g. duplicate name) |
 | `422` | `BUSINESS_RULE_VIOLATION` | Domain rule rejected the request |
 | `429` | `RATE_LIMIT_EXCEEDED` | Tier quota or burst limit hit |
 | `500` | `INTERNAL_ERROR` | Unexpected server-side failure |
+
+<Note>
+  A missing, unknown, or revoked API key is rejected by the gateway
+  before the request reaches Ceibo: the response is `403` with the body
+  `{ "message": "Forbidden" }`, not this envelope. See
+  [Authentication / Errors](/authentication#errors).
+</Note>
 
 ## CORS
 
