@@ -86,6 +86,10 @@ Common codes: `VALIDATION_ERROR` (400), `UNAUTHORIZED` (401), `FORBIDDEN` (403),
 `NOT_FOUND` (404), `CONFLICT` (409), `BUSINESS_RULE_VIOLATION` (422),
 `RATE_LIMIT_EXCEEDED` (429), `INTERNAL_ERROR` (500).
 
+A missing, unknown, or revoked `x-api-key` never reaches this envelope: the
+gateway answers `403` with `{ "message": "Forbidden" }`. Check the key (and the
+`/v1` prefix) on a 403, not the JWT.
+
 ## API keys and tiers
 
 - Up to 5 active keys per account. The plaintext key is shown once at creation and
