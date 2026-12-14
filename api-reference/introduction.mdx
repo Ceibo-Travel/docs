@@ -68,7 +68,7 @@ Two endpoints return a plain array, with no `data` or `meta`, when you
 filter them:
 
 - `/health-requirements` with `countryId`
-- `/vaccines` with `q`
+- `/vaccines` with text in `q` (an empty or blank `q` is ignored)
 
 Each endpoint accepts its own filters, listed in its reference page.
 `/countries` and `/cities` reject query parameters they don't know with

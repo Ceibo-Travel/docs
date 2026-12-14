@@ -664,12 +664,12 @@
     "/vaccines": {
       "get": {
         "summary": "List or search vaccines",
-        "description": "Without `q`, returns the paginated catalogue of vaccines. With `q`, returns a plain array with up to 20 matches, sorted by name.",
+        "description": "Returns the paginated catalogue of vaccines. When `q` has text, returns a plain array with up to 20 matches instead, sorted by name.",
         "parameters": [
           {
             "name": "q",
             "in": "query",
-            "description": "Text to match against the vaccine name, disease, and code. When set, the response is an array and the other parameters are ignored.",
+            "description": "Text to match against the vaccine name, disease, and code. When it has text, the response is an array and the other parameters are ignored. An empty or blank value is ignored.",
             "required": false,
             "schema": { "type": "string" }
           },
@@ -711,7 +711,7 @@
         ],
         "responses": {
           "200": {
-            "description": "Vaccines. A paginated envelope without `q`, a plain array with it.",
+            "description": "Vaccines. A plain array when `q` has text, a paginated envelope otherwise.",
             "content": {
               "application/json": {
                 "schema": {

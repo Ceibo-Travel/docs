@@ -63,8 +63,8 @@ List endpoints return this envelope:
 - `limit` — default `20` (`10` on `/entry-requirements` and
   `/health-requirements`), max `100`.
 
-Exceptions: `/health-requirements?countryId=` and `/vaccines?q=` return a plain
-array with no `data` or `meta`.
+Exceptions: `/health-requirements` with `countryId` and `/vaccines` with text in `q`
+return a plain array with no `data` or `meta`. An empty or blank `q` is ignored.
 
 Timestamps are ISO 8601 UTC. Field names and query parameters are camelCase.
 
