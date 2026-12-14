@@ -434,7 +434,7 @@
     "/entry-requirements/by-destination/{id}": {
       "get": {
         "summary": "Get the general entry requirement for a destination",
-        "description": "Returns the destination's general rule: the one that applies to every passport. Many destinations only have rules per passport. For those, this endpoint returns `404`; use `GET /entry-requirements/personalized` instead.",
+        "description": "Returns the destination's general rule: the one that applies to every passport. Most destinations only have rules per passport. For those, this endpoint returns `404`; use `GET /entry-requirements/personalized` instead.",
         "parameters": [
           {
             "name": "id",
@@ -1005,10 +1005,9 @@
         "enum": [
           "visa_free",
           "visa_on_arrival",
-          "e_visa",
-          "visa_required",
+          "evisa",
           "eta",
-          "not_allowed"
+          "visa_required"
         ]
       },
       "DocumentValidity": {

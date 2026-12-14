@@ -102,10 +102,11 @@ The `visaRequirementType` field on an entry requirement uses one of:
 | --- | --- |
 | `visa_free` | No visa needed for the duration in `maxStayDays` |
 | `visa_on_arrival` | Visa is issued at the border |
-| `e_visa` | Online application; see `visaApplicationUrl` |
+| `evisa` | Online application; see `visaApplicationUrl` |
 | `eta` | Electronic travel authorization required |
 | `visa_required` | Visa required in advance |
-| `not_allowed` | Entry not permitted for this passport |
+
+It is `null` when there is no data.
 
 ## Health requirements
 
@@ -152,7 +153,7 @@ GET /v1/health-requirements?countryId={id}
 ```
 
 Use these when you don't know the visitor's passport yet. The first
-returns the rule that applies to every passport. Many destinations don't
+returns the rule that applies to every passport. Most destinations don't
 have one and return `404`: ask for the passport country and call
 `/personalized` instead.
 

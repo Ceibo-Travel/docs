@@ -91,7 +91,7 @@ Related endpoints:
   `toCountryGroupId`, `fromCountryGroupId`, `stale`, `languageId`, `locale`, plus
   `page`/`limit`).
 - `GET /entry-requirements/by-destination/{id}` — the one general rule for a
-  destination, for every passport. Many destinations have none and return `404`.
+  destination, for every passport. Most destinations have none and return `404`.
 - `GET /entry-requirements/{id}` — a single requirement by id.
 
 Health requirements (`GET /health-requirements`, `/health-requirements/{id}`) and
