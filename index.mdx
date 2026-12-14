@@ -1,16 +1,17 @@
 ---
 title: "Welcome to Ceibo"
-description: "The travel platform API — walking tours, entry requirements, and place data for builders."
+description: "The Ceibo travel data API: entry requirements, health requirements, vaccines, countries, and cities."
 icon: "compass"
 ---
 
-Ceibo is a travel platform with an API for the data and experiences that
-power modern travel apps: self-guided **walking tours**, **entry
-requirements** between any two countries, and a curated catalogue of
-**cities and points of interest**.
+The Ceibo API gives your app curated travel data from official sources:
+**entry requirements** by passport and destination, **health
+requirements** and **vaccines**, and a catalogue of **countries and
+cities**. It is read-only: every endpoint is a `GET`.
 
 This is the developer documentation for `api.ceibo.me`. If you're
-looking for the consumer apps, see [ceibo.me](https://ceibo.me).
+looking for the Ceibo travel apps, see [ceibo.me](https://ceibo.me).
+Walking tours are part of those apps, not of this API.
 
 ## Get started
 
@@ -27,7 +28,7 @@ looking for the consumer apps, see [ceibo.me](https://ceibo.me).
     icon="key"
     href="/authentication"
   >
-    API keys for public endpoints, JWT for the developer dashboard.
+    API keys for the public API, JWT for the developer dashboard.
   </Card>
   <Card
     title="API reference"
@@ -49,44 +50,49 @@ looking for the consumer apps, see [ceibo.me](https://ceibo.me).
 
 <Columns cols={2}>
   <Card
-    title="Walking tours"
-    icon="map-location-dot"
-  >
-    Audio-guided self-tour content with steps, geometry, and
-    multilingual narration.
-  </Card>
-  <Card
-    title="Entry requirements"
+    title="Entry requirement checks"
     icon="passport"
+    href="/api-reference/endpoint/personalized-entry-requirements"
   >
-    Visa, document, health, and customs requirements for any
-    origin/destination pair.
+    Show the visa type, maximum stay, passport validity, and proof of
+    funds rules for a passport and a destination.
   </Card>
   <Card
-    title="Cities & POIs"
+    title="Vaccine advice"
+    icon="syringe"
+    href="/api-reference/endpoint/list-health-requirements"
+  >
+    List the vaccines a destination requires or recommends, with doses
+    and how long before the trip to get them.
+  </Card>
+  <Card
+    title="Country pickers"
+    icon="earth-americas"
+    href="/api-reference/endpoint/list-countries"
+  >
+    Search countries by name or ISO code, with translated names and
+    photos.
+  </Card>
+  <Card
+    title="City search"
     icon="location-dot"
+    href="/api-reference/endpoint/list-cities"
   >
-    A geocoded catalogue with PostGIS-backed proximity queries and
-    multilingual metadata.
-  </Card>
-  <Card
-    title="Travel docs"
-    icon="id-card"
-  >
-    Passports, national IDs, and driver's licenses with expiration
-    tracking and validity rules.
+    Find cities by name, by country, or near a coordinate, with time
+    zones and locations.
   </Card>
 </Columns>
 
 ## Subscription tiers
 
-Three tiers govern request volume and rate limits. Free is implicit —
-every account starts there until you upgrade.
+Your tier sets how many requests you can make each month. Every account
+starts on Free.
 
-| Tier | For | How to upgrade |
-| --- | --- | --- |
-| **Free** | Prototyping, evaluation | Default for every signup |
-| **Growth** | Side-projects and small apps in production | Stripe checkout from the dashboard |
-| **Business** | High-volume integrations | Stripe checkout from the dashboard |
+| Tier | For | Requests per month | How to get it |
+| --- | --- | --- | --- |
+| **Free** | Prototyping, evaluation | 1,000 | Default for every signup |
+| **Growth** | Side projects and small apps in production | 500,000 | Stripe checkout from the dashboard |
+| **Business** | High-volume integrations | 5,000,000 | Stripe checkout from the dashboard |
 
-See [Authentication](/authentication) for the per-tier limits.
+See [Authentication](/authentication#subscription-tiers) for what
+happens when you reach the limit.

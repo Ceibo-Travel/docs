@@ -2,7 +2,7 @@
   "openapi": "3.1.0",
   "info": {
     "title": "Ceibo API",
-    "description": "Travel platform data API: countries, cities, points of interest, walking tours, and entry requirements.",
+    "description": "Travel data API: countries, cities, entry requirements, health requirements, and vaccines.",
     "version": "1.0.0",
     "contact": {
       "name": "Ceibo Support",
@@ -11,28 +11,23 @@
     }
   },
   "servers": [
-    {
-      "url": "https://api.ceibo.me/v1",
-      "description": "Production"
-    }
+    { "url": "https://api.ceibo.me/v1", "description": "Production" }
   ],
   "security": [
-    {
-      "apiKey": []
-    }
+    { "apiKey": [] }
   ],
   "paths": {
     "/countries": {
       "get": {
         "summary": "List countries",
-        "description": "Returns a paginated list of countries. Supports search by name, filtering by continent, and sorting.",
+        "description": "Returns a paginated list of countries. Search by name or ISO code, filter by continent, and sort. Set `sortBy` when you page through results: without it, the order is not guaranteed.",
         "parameters": [
           {
             "name": "search",
             "in": "query",
-            "description": "Free-text match against the country name.",
+            "description": "Text to match against the country name in any available language, the local name, and the ISO codes. Ignores accents and case in names. Short terms can match ISO codes of other countries.",
             "required": false,
-            "schema": { "type": "string" }
+            "schema": { "type": "string", "minLength": 1, "maxLength": 100 }
           },
           {
             "name": "continent",
@@ -64,6 +59,7 @@
           {
             "name": "sortOrder",
             "in": "query",
+            "description": "Applies only together with `sortBy`. Defaults to `asc`.",
             "required": false,
             "schema": { "type": "string", "enum": ["asc", "desc"] }
           },
@@ -90,24 +86,21 @@
             "description": "Paginated list of countries.",
             "content": {
               "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/PaginatedCountries"
-                }
+                "schema": { "$ref": "#/components/schemas/PaginatedCountries" }
               }
             }
           },
-          "403": {
-            "$ref": "#/components/responses/Forbidden"
-          },
-          "429": {
-            "$ref": "#/components/responses/RateLimited"
-          }
+          "400": { "$ref": "#/components/responses/BadRequest" },
+          "403": { "$ref": "#/components/responses/Forbidden" },
+          "429": { "$ref": "#/components/responses/RateLimited" },
+          "500": { "$ref": "#/components/responses/ServerError" }
         }
       }
     },
     "/countries/{id}": {
       "get": {
         "summary": "Get a country by id",
+        "description": "Returns one country. The response does not include `primaryImageUrl`; use `GET /countries` to get it.",
         "parameters": [
           {
             "name": "id",
@@ -125,28 +118,63 @@
               }
             }
           },
+          "400": { "$ref": "#/components/responses/BadRequest" },
           "403": { "$ref": "#/components/responses/Forbidden" },
-          "404": { "$ref": "#/components/responses/NotFound" }
+          "404": { "$ref": "#/components/responses/NotFound" },
+          "429": { "$ref": "#/components/responses/RateLimited" },
+          "500": { "$ref": "#/components/responses/ServerError" }
         }
       }
     },
     "/cities": {
       "get": {
         "summary": "List cities",
-        "description": "Paginated list of cities. Filter by country, search by name, or both.",
+        "description": "Paginated list of cities. Filter by country, search by text, or both. With `countryId`, the capital comes first and the rest follow by name.",
         "parameters": [
           {
             "name": "countryId",
             "in": "query",
             "required": false,
-            "schema": { "type": "integer" }
+            "schema": { "type": "integer", "minimum": 1 }
           },
           {
             "name": "search",
             "in": "query",
-            "description": "Free-text match against the city name.",
+            "description": "Text to match against the city name, its translations, and its description. Ignores accents and case. Cities whose name starts with the text come first.",
             "required": false,
-            "schema": { "type": "string" }
+            "schema": { "type": "string", "minLength": 1, "maxLength": 100 }
+          },
+          {
+            "name": "isCapital",
+            "in": "query",
+            "description": "Set to `true` to return only capital cities. Works only without `countryId` and `search`; ignored otherwise.",
+            "required": false,
+            "schema": { "type": "boolean" }
+          },
+          {
+            "name": "sortBy",
+            "in": "query",
+            "description": "Works only without `countryId` and `search`; ignored otherwise.",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": ["name", "country_id"],
+              "default": "name"
+            }
+          },
+          {
+            "name": "sortOrder",
+            "in": "query",
+            "description": "Applies only together with `sortBy`. Defaults to `asc`.",
+            "required": false,
+            "schema": { "type": "string", "enum": ["asc", "desc"] }
+          },
+          {
+            "name": "include",
+            "in": "query",
+            "description": "Set to `country` to add a `country` object to each city. Works only without `countryId` and `search`; ignored otherwise.",
+            "required": false,
+            "schema": { "type": "string", "enum": ["country"] }
           },
           {
             "name": "page",
@@ -175,27 +203,39 @@
               }
             }
           },
+          "400": { "$ref": "#/components/responses/BadRequest" },
           "403": { "$ref": "#/components/responses/Forbidden" },
-          "429": { "$ref": "#/components/responses/RateLimited" }
+          "429": { "$ref": "#/components/responses/RateLimited" },
+          "500": { "$ref": "#/components/responses/ServerError" }
         }
       }
     },
     "/cities/nearby": {
       "get": {
         "summary": "Find cities near a coordinate",
-        "description": "PostGIS-backed proximity search. Returns cities within `radiusKm` of (`latitude`, `longitude`), ordered by distance.",
+        "description": "Returns the cities within `radiusKm` of (`latitude`, `longitude`), closest first. The distance is not in the response.",
         "parameters": [
           {
             "name": "latitude",
             "in": "query",
             "required": true,
-            "schema": { "type": "number", "format": "double" }
+            "schema": {
+              "type": "number",
+              "format": "double",
+              "minimum": -90,
+              "maximum": 90
+            }
           },
           {
             "name": "longitude",
             "in": "query",
             "required": true,
-            "schema": { "type": "number", "format": "double" }
+            "schema": {
+              "type": "number",
+              "format": "double",
+              "minimum": -180,
+              "maximum": 180
+            }
           },
           {
             "name": "radiusKm",
@@ -237,59 +277,65 @@
             }
           },
           "400": { "$ref": "#/components/responses/BadRequest" },
-          "403": { "$ref": "#/components/responses/Forbidden" }
+          "403": { "$ref": "#/components/responses/Forbidden" },
+          "429": { "$ref": "#/components/responses/RateLimited" },
+          "500": { "$ref": "#/components/responses/ServerError" }
         }
       }
     },
     "/entry-requirements": {
       "get": {
         "summary": "List entry requirements",
-        "description": "Paginated list of entry requirements. Filterable by destination country, origin country, country group, and staleness.",
+        "description": "Paginated list of entry requirement rules. Filter by origin or destination country, country group, and staleness. To find the rule for one traveler, use `GET /entry-requirements/personalized`.",
         "parameters": [
           {
             "name": "toCountryId",
             "in": "query",
+            "description": "Destination country id. Returns only rules written for that country, not rules written for a group it belongs to.",
             "required": false,
             "schema": { "type": "integer" }
           },
           {
             "name": "fromCountryId",
             "in": "query",
+            "description": "Passport country id. Returns only rules written for that country, not rules written for a group it belongs to.",
             "required": false,
             "schema": { "type": "integer" }
           },
           {
             "name": "toCountryGroupId",
             "in": "query",
+            "description": "Destination country group id, for example the Schengen Area.",
             "required": false,
             "schema": { "type": "integer" }
           },
           {
             "name": "fromCountryGroupId",
             "in": "query",
+            "description": "Origin country group id, for example Mercosur.",
             "required": false,
             "schema": { "type": "integer" }
           },
           {
             "name": "stale",
             "in": "query",
-            "description": "Restrict to records whose `lastVerifiedAt` is older than 6 months.",
+            "description": "`true` returns rules never verified or last verified more than 6 months ago. `false` returns rules verified in the last 6 months.",
             "required": false,
             "schema": { "type": "boolean" }
           },
           {
             "name": "languageId",
             "in": "query",
-            "description": "Translate textual fields to this language id (falls back to default).",
+            "description": "Language id for translated text. Takes precedence over `locale`. Text with no published translation comes back untranslated.",
             "required": false,
-            "schema": { "type": "integer" }
+            "schema": { "type": "integer", "minimum": 1 }
           },
           {
             "name": "locale",
             "in": "query",
-            "description": "Alternative to `languageId`; e.g. `es`, `en`.",
+            "description": "Language as an ISO 639 code, for example `es` or `pt`. Used when `languageId` is not set. An unknown code returns `400`.",
             "required": false,
-            "schema": { "type": "string" }
+            "schema": { "type": "string", "example": "es" }
           },
           {
             "name": "page",
@@ -320,48 +366,45 @@
               }
             }
           },
+          "400": { "$ref": "#/components/responses/BadRequest" },
           "403": { "$ref": "#/components/responses/Forbidden" },
-          "429": { "$ref": "#/components/responses/RateLimited" }
+          "429": { "$ref": "#/components/responses/RateLimited" },
+          "500": { "$ref": "#/components/responses/ServerError" }
         }
       }
     },
     "/entry-requirements/personalized": {
       "get": {
         "summary": "Get personalized entry requirements",
-        "description": "Returns the most specific entry requirement applicable to a traveler with `fromCountryId` passport visiting `toCountryId`. Falls back from country-specific to general rules. The response wraps the requirement with an `applicabilityContext` describing why it matched.",
+        "description": "Returns the rule that applies to a traveler with a `fromCountryId` passport visiting `toCountryId`. It considers rules for each country and for the groups they belong to, such as Mercosur or the Schengen Area, and falls back to the destination's general rule. Fields the matched rule leaves empty are filled from the general rule when there is one. Returns `404` when no rule covers the pair.",
         "parameters": [
           {
             "name": "fromCountryId",
             "in": "query",
-            "required": true,
             "description": "Traveler's passport country.",
+            "required": true,
             "schema": { "type": "integer" }
           },
           {
             "name": "toCountryId",
             "in": "query",
-            "required": true,
             "description": "Destination country.",
-            "schema": { "type": "integer" }
-          },
-          {
-            "name": "cityId",
-            "in": "query",
-            "required": false,
-            "description": "Destination city — narrows to city-specific requirements when present.",
+            "required": true,
             "schema": { "type": "integer" }
           },
           {
             "name": "languageId",
             "in": "query",
+            "description": "Language id for translated text. Takes precedence over `locale`. Text with no published translation comes back untranslated.",
             "required": false,
-            "schema": { "type": "integer" }
+            "schema": { "type": "integer", "minimum": 1 }
           },
           {
             "name": "locale",
             "in": "query",
+            "description": "Language as an ISO 639 code, for example `es` or `pt`. Used when `languageId` is not set. An unknown code returns `400`.",
             "required": false,
-            "schema": { "type": "string" }
+            "schema": { "type": "string", "example": "es" }
           }
         ],
         "responses": {
@@ -377,47 +420,53 @@
           },
           "400": { "$ref": "#/components/responses/BadRequest" },
           "403": { "$ref": "#/components/responses/Forbidden" },
-          "404": { "$ref": "#/components/responses/NotFound" }
+          "404": { "$ref": "#/components/responses/NotFound" },
+          "429": { "$ref": "#/components/responses/RateLimited" },
+          "500": { "$ref": "#/components/responses/ServerError" }
         }
       }
     },
     "/entry-requirements/by-destination/{id}": {
       "get": {
-        "summary": "List entry requirements for a destination",
-        "description": "Returns every entry requirement (general + per-origin) that targets this destination country.",
+        "summary": "Get the general entry requirement for a destination",
+        "description": "Returns the destination's general rule: the one that applies to every passport. Many destinations only have rules per passport. For those, this endpoint returns `404`; use `GET /entry-requirements/personalized` instead.",
         "parameters": [
           {
             "name": "id",
             "in": "path",
+            "description": "Destination country id.",
             "required": true,
             "schema": { "type": "integer" }
           },
           {
             "name": "languageId",
             "in": "query",
+            "description": "Language id for translated text. Takes precedence over `locale`. Text with no published translation comes back untranslated.",
             "required": false,
-            "schema": { "type": "integer" }
+            "schema": { "type": "integer", "minimum": 1 }
           },
           {
             "name": "locale",
             "in": "query",
+            "description": "Language as an ISO 639 code, for example `es` or `pt`. Used when `languageId` is not set. An unknown code returns `400`.",
             "required": false,
-            "schema": { "type": "string" }
+            "schema": { "type": "string", "example": "es" }
           }
         ],
         "responses": {
           "200": {
-            "description": "All requirements targeting this destination.",
+            "description": "The general requirement for this destination.",
             "content": {
               "application/json": {
-                "schema": {
-                  "type": "array",
-                  "items": { "$ref": "#/components/schemas/EntryRequirement" }
-                }
+                "schema": { "$ref": "#/components/schemas/EntryRequirement" }
               }
             }
           },
-          "403": { "$ref": "#/components/responses/Forbidden" }
+          "400": { "$ref": "#/components/responses/BadRequest" },
+          "403": { "$ref": "#/components/responses/Forbidden" },
+          "404": { "$ref": "#/components/responses/NotFound" },
+          "429": { "$ref": "#/components/responses/RateLimited" },
+          "500": { "$ref": "#/components/responses/ServerError" }
         }
       }
     },
@@ -430,6 +479,20 @@
             "in": "path",
             "required": true,
             "schema": { "type": "integer" }
+          },
+          {
+            "name": "languageId",
+            "in": "query",
+            "description": "Language id for translated text. Takes precedence over `locale`. Text with no published translation comes back untranslated.",
+            "required": false,
+            "schema": { "type": "integer", "minimum": 1 }
+          },
+          {
+            "name": "locale",
+            "in": "query",
+            "description": "Language as an ISO 639 code, for example `es` or `pt`. Used when `languageId` is not set. An unknown code returns `400`.",
+            "required": false,
+            "schema": { "type": "string", "example": "es" }
           }
         ],
         "responses": {
@@ -437,34 +500,72 @@
             "description": "The entry requirement.",
             "content": {
               "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/EntryRequirement"
-                }
+                "schema": { "$ref": "#/components/schemas/EntryRequirement" }
               }
             }
           },
+          "400": { "$ref": "#/components/responses/BadRequest" },
           "403": { "$ref": "#/components/responses/Forbidden" },
-          "404": { "$ref": "#/components/responses/NotFound" }
+          "404": { "$ref": "#/components/responses/NotFound" },
+          "429": { "$ref": "#/components/responses/RateLimited" },
+          "500": { "$ref": "#/components/responses/ServerError" }
         }
       }
     },
     "/health-requirements": {
       "get": {
         "summary": "List health requirements",
-        "description": "Vaccine requirements for entry. Filter by `countryId` (and optionally `cityId`) for destination-scoped results, or omit both for the paginated catalogue.",
+        "description": "Vaccine requirements by destination. With `countryId`, returns a plain array with every requirement for that country. Without it, returns the paginated catalogue.",
         "parameters": [
           {
             "name": "countryId",
             "in": "query",
+            "description": "Destination country id. When set, the response is an array and `page`, `limit`, `sortBy`, and `sortOrder` are ignored.",
             "required": false,
             "schema": { "type": "integer" }
           },
           {
             "name": "cityId",
             "in": "query",
-            "description": "Requires `countryId`. Returns city-specific or non-region-specific requirements.",
+            "description": "Only works with `countryId`. Returns the requirements for that city plus those that are not region-specific.",
             "required": false,
             "schema": { "type": "integer" }
+          },
+          {
+            "name": "sortBy",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "country_id",
+                "city_id",
+                "enforcement_level",
+                "created_at"
+              ],
+              "default": "country_id"
+            }
+          },
+          {
+            "name": "sortOrder",
+            "in": "query",
+            "description": "Applies only together with `sortBy`. Defaults to `asc`.",
+            "required": false,
+            "schema": { "type": "string", "enum": ["asc", "desc"] }
+          },
+          {
+            "name": "languageId",
+            "in": "query",
+            "description": "Language id for translated text. Takes precedence over `locale`. Text with no published translation comes back untranslated.",
+            "required": false,
+            "schema": { "type": "integer", "minimum": 1 }
+          },
+          {
+            "name": "locale",
+            "in": "query",
+            "description": "Language as an ISO 639 code, for example `es` or `pt`. Used when `languageId` is not set. An unknown code returns `400`.",
+            "required": false,
+            "schema": { "type": "string", "example": "es" }
           },
           {
             "name": "page",
@@ -475,6 +576,7 @@
           {
             "name": "limit",
             "in": "query",
+            "description": "Values above 100 are treated as 100.",
             "required": false,
             "schema": {
               "type": "integer",
@@ -486,7 +588,7 @@
         ],
         "responses": {
           "200": {
-            "description": "Health requirements. Returns a paginated envelope without `countryId`, an unwrapped array with it.",
+            "description": "Health requirements. A paginated envelope without `countryId`, a plain array with it.",
             "content": {
               "application/json": {
                 "schema": {
@@ -505,7 +607,10 @@
               }
             }
           },
-          "403": { "$ref": "#/components/responses/Forbidden" }
+          "400": { "$ref": "#/components/responses/BadRequest" },
+          "403": { "$ref": "#/components/responses/Forbidden" },
+          "429": { "$ref": "#/components/responses/RateLimited" },
+          "500": { "$ref": "#/components/responses/ServerError" }
         }
       }
     },
@@ -518,6 +623,20 @@
             "in": "path",
             "required": true,
             "schema": { "type": "integer" }
+          },
+          {
+            "name": "languageId",
+            "in": "query",
+            "description": "Language id for translated text. Takes precedence over `locale`. Text with no published translation comes back untranslated.",
+            "required": false,
+            "schema": { "type": "integer", "minimum": 1 }
+          },
+          {
+            "name": "locale",
+            "in": "query",
+            "description": "Language as an ISO 639 code, for example `es` or `pt`. Used when `languageId` is not set. An unknown code returns `400`.",
+            "required": false,
+            "schema": { "type": "string", "example": "es" }
           }
         ],
         "responses": {
@@ -525,26 +644,27 @@
             "description": "The health requirement.",
             "content": {
               "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/HealthRequirement"
-                }
+                "schema": { "$ref": "#/components/schemas/HealthRequirement" }
               }
             }
           },
+          "400": { "$ref": "#/components/responses/BadRequest" },
           "403": { "$ref": "#/components/responses/Forbidden" },
-          "404": { "$ref": "#/components/responses/NotFound" }
+          "404": { "$ref": "#/components/responses/NotFound" },
+          "429": { "$ref": "#/components/responses/RateLimited" },
+          "500": { "$ref": "#/components/responses/ServerError" }
         }
       }
     },
     "/vaccines": {
       "get": {
         "summary": "List or search vaccines",
-        "description": "Paginated catalogue of vaccines. Pass `q` to perform free-text search across name and disease.",
+        "description": "Without `q`, returns the paginated catalogue of vaccines. With `q`, returns a plain array with up to 20 matches, sorted by name.",
         "parameters": [
           {
             "name": "q",
             "in": "query",
-            "description": "Free-text search across vaccine name and disease.",
+            "description": "Text to match against the vaccine name, disease, and code. When set, the response is an array and the other parameters are ignored.",
             "required": false,
             "schema": { "type": "string" }
           },
@@ -557,6 +677,7 @@
           {
             "name": "limit",
             "in": "query",
+            "description": "Values above 100 are treated as 100.",
             "required": false,
             "schema": {
               "type": "integer",
@@ -569,27 +690,41 @@
             "name": "sortBy",
             "in": "query",
             "required": false,
-            "schema": { "type": "string" }
+            "schema": {
+              "type": "string",
+              "enum": ["name", "code", "disease_name", "created_at"],
+              "default": "name"
+            }
           },
           {
             "name": "sortOrder",
             "in": "query",
+            "description": "Applies only together with `sortBy`. Defaults to `asc`.",
             "required": false,
             "schema": { "type": "string", "enum": ["asc", "desc"] }
           }
         ],
         "responses": {
           "200": {
-            "description": "Paginated list of vaccines.",
+            "description": "Vaccines. A paginated envelope without `q`, a plain array with it.",
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/PaginatedVaccines"
+                  "oneOf": [
+                    { "$ref": "#/components/schemas/PaginatedVaccines" },
+                    {
+                      "type": "array",
+                      "items": { "$ref": "#/components/schemas/Vaccine" }
+                    }
+                  ]
                 }
               }
             }
           },
-          "403": { "$ref": "#/components/responses/Forbidden" }
+          "400": { "$ref": "#/components/responses/BadRequest" },
+          "403": { "$ref": "#/components/responses/Forbidden" },
+          "429": { "$ref": "#/components/responses/RateLimited" },
+          "500": { "$ref": "#/components/responses/ServerError" }
         }
       }
     },
@@ -613,8 +748,11 @@
               }
             }
           },
+          "400": { "$ref": "#/components/responses/BadRequest" },
           "403": { "$ref": "#/components/responses/Forbidden" },
-          "404": { "$ref": "#/components/responses/NotFound" }
+          "404": { "$ref": "#/components/responses/NotFound" },
+          "429": { "$ref": "#/components/responses/RateLimited" },
+          "500": { "$ref": "#/components/responses/ServerError" }
         }
       }
     }
@@ -631,9 +769,9 @@
     "schemas": {
       "Country": {
         "type": "object",
-        "required": ["id", "name", "iso2"],
+        "required": ["id", "name", "iso2", "nameTranslations", "slug"],
         "properties": {
-          "id": { "type": "integer", "example": 10 },
+          "id": { "type": "integer", "example": 20 },
           "name": { "type": "string", "example": "Argentina" },
           "iso2": {
             "type": "string",
@@ -647,9 +785,12 @@
             "maxLength": 3,
             "example": "ARG"
           },
-          "localName": {
-            "type": ["string", "null"],
-            "example": "República Argentina"
+          "localName": { "type": ["string", "null"], "example": "Argentina" },
+          "nameTranslations": {
+            "type": "object",
+            "additionalProperties": { "type": "string" },
+            "description": "Translated names keyed by language code. Empty when there are none.",
+            "example": { "es": "Argentina", "pt": "Argentina" }
           },
           "continent": {
             "type": ["string", "null"],
@@ -667,21 +808,37 @@
           },
           "officialVisaPage": {
             "type": ["string", "null"],
-            "example": "https://www.argentina.gob.ar/interior/migraciones"
+            "example": "http://www.migraciones.gov.ar/accesible/indexdnm.php?visas"
           },
-          "primaryLanguageId": { "type": ["integer", "null"], "example": 1 },
+          "primaryLanguageId": { "type": ["integer", "null"], "example": 104 },
           "holidaysWebsiteUrl": {
             "type": ["string", "null"],
             "example": "https://www.argentina.gob.ar/feriados"
           },
           "officialWebsiteUrl": {
             "type": ["string", "null"],
-            "example": "https://www.argentina.gob.ar"
+            "example": "https://www.argentina.gob.ar/interior/migraciones"
+          },
+          "slug": { "type": "string", "example": "argentina" },
+          "entityType": {
+            "type": ["string", "null"],
+            "enum": [
+              "sovereign_state",
+              "dependent_territory",
+              "special_case",
+              null
+            ],
+            "example": "sovereign_state"
+          },
+          "passportIssuerId": {
+            "type": ["integer", "null"],
+            "description": "For a territory, the id of the country that issues its passports. `null` for sovereign states.",
+            "example": null
           },
           "primaryImageUrl": {
             "type": ["string", "null"],
             "description": "First photo of the country's gallery, for cards and thumbnails. `null` when the country has no gallery photos. Returned by `GET /countries` only.",
-            "example": "https://media.ceibo.me/images/country/10/gallery/abc.jpg"
+            "example": "https://media.ceibo.me/images/country/20/gallery/abc.jpg"
           }
         }
       },
@@ -693,53 +850,150 @@
           "longitude": { "type": "number", "example": -58.381592 }
         }
       },
+      "ImageAttribution": {
+        "type": "object",
+        "description": "Credit for `imageUrl` when the photo comes from a third party. Show it next to the photo. `null` when no credit is needed.",
+        "required": ["sourceUrl"],
+        "properties": {
+          "author": { "type": ["string", "null"], "example": "Jane Doe" },
+          "license": { "type": ["string", "null"], "example": "CC BY-SA 4.0" },
+          "licenseUrl": {
+            "type": ["string", "null"],
+            "example": "https://creativecommons.org/licenses/by-sa/4.0"
+          },
+          "sourceUrl": {
+            "type": "string",
+            "example": "https://commons.wikimedia.org/wiki/File:Example.jpg"
+          }
+        }
+      },
+      "CityCountry": {
+        "type": "object",
+        "description": "Country of the city. Present only when you send `include=country` and it applies.",
+        "required": ["id", "name", "iso2", "slug"],
+        "properties": {
+          "id": { "type": "integer", "example": 20 },
+          "name": { "type": "string", "example": "Argentina" },
+          "iso2": { "type": "string", "example": "AR" },
+          "iso3": { "type": ["string", "null"], "example": "ARG" },
+          "localName": { "type": ["string", "null"], "example": "Argentina" },
+          "continent": {
+            "type": ["string", "null"],
+            "example": "South America"
+          },
+          "slug": { "type": "string", "example": "argentina" },
+          "currencies": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": { "type": "integer" },
+                "code": { "type": "string", "example": "ARS" },
+                "name": { "type": "string" },
+                "symbol": { "type": ["string", "null"] },
+                "isPrimary": { "type": "boolean" }
+              }
+            }
+          },
+          "languages": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": { "type": "integer" },
+                "name": { "type": "string", "example": "Spanish" },
+                "nativeName": { "type": "string" },
+                "isPrimary": { "type": "boolean" },
+                "isOfficial": { "type": "boolean" }
+              }
+            }
+          },
+          "nameTranslations": {
+            "type": "object",
+            "additionalProperties": { "type": "string" },
+            "description": "Translated names keyed by language code. Empty when there are none.",
+            "example": { "es": "Argentina", "pt": "Argentina" }
+          }
+        }
+      },
       "City": {
         "type": "object",
         "required": [
           "id",
           "name",
+          "nameTranslations",
           "countryId",
           "location",
           "zoom",
           "isCapital",
+          "slug",
           "createdAt"
         ],
         "properties": {
-          "id": { "type": "integer", "example": 1 },
+          "id": { "type": "integer", "example": 15 },
           "name": { "type": "string", "example": "Buenos Aires" },
-          "countryId": { "type": "integer", "example": 10 },
+          "nameTranslations": {
+            "type": "object",
+            "additionalProperties": { "type": "string" },
+            "description": "Translated names keyed by language code. Empty when there are none.",
+            "example": { "es": "Nueva York" }
+          },
+          "countryId": { "type": "integer", "example": 20 },
+          "country": { "$ref": "#/components/schemas/CityCountry" },
           "location": { "$ref": "#/components/schemas/Location" },
-          "zoom": { "type": "integer", "example": 12 },
+          "zoom": { "type": "integer", "example": 13 },
           "description": {
             "type": ["string", "null"],
-            "example": "Capital and largest city of Argentina"
+            "example": "Argentina's capital on the Río de la Plata."
           },
           "imageUrl": {
             "type": ["string", "null"],
-            "description": "Legacy single image. Prefer `primaryImageUrl` for cards and thumbnails.",
-            "example": "https://cdn.ceibo.me/cities/buenos-aires.jpg"
+            "description": "City photo. Prefer `primaryImageUrl` for cards and thumbnails.",
+            "example": "https://media.ceibo.me/images/city/15/gallery/abc.jpg"
+          },
+          "imageAttribution": {
+            "anyOf": [
+              { "$ref": "#/components/schemas/ImageAttribution" },
+              { "type": "null" }
+            ]
           },
           "primaryImageUrl": {
             "type": ["string", "null"],
             "description": "First photo of the city's gallery, for cards and thumbnails. `null` when the city has no gallery photos.",
-            "example": "https://media.ceibo.me/images/city/1/gallery/abc.jpg"
+            "example": "https://media.ceibo.me/images/city/15/gallery/abc.jpg"
           },
           "timezone": {
             "type": ["string", "null"],
             "example": "America/Argentina/Buenos_Aires"
           },
+          "officialUrl": {
+            "type": ["string", "null"],
+            "description": "Official website of the city."
+          },
+          "wikidataId": {
+            "type": ["string", "null"],
+            "description": "Wikidata item id. `GET /cities/nearby` does not return it.",
+            "example": "Q1486"
+          },
           "isCapital": { "type": "boolean", "example": true },
+          "slug": { "type": "string", "example": "buenos-aires-ar" },
           "createdAt": {
             "type": "string",
             "format": "date-time",
-            "example": "2024-01-15T10:30:00.000Z"
+            "example": "2024-06-12T00:56:26.643Z"
           }
         }
       },
       "EnforcementLevel": {
         "type": "string",
-        "enum": ["required", "recommended", "may_be_asked", "not_required"],
-        "description": "Captures both whether a requirement exists and how strictly it is enforced at the border."
+        "enum": [
+          "required_always_checked",
+          "required_may_ask",
+          "recommended",
+          "not_required_may_ask",
+          "not_required"
+        ],
+        "description": "Whether a requirement exists and how strictly it is checked. `required_always_checked`: required, always checked at entry. `required_may_ask`: required, but officers may or may not ask. `recommended`: not required, but advised. `not_required_may_ask`: not required, but officers may still ask. `not_required`: no requirement."
       },
       "VisaRequirementType": {
         "type": "string",
@@ -771,17 +1025,21 @@
           "id": { "type": "integer", "example": 1 },
           "fromCountryId": {
             "type": ["integer", "null"],
-            "description": "Origin country. `null` means the rule applies to all travelers (general)."
+            "description": "Passport country. `null` when the rule is for a country group, or for all travelers if `fromCountryGroupId` is also `null`."
           },
           "fromCountryGroupId": { "type": ["integer", "null"] },
-          "toCountryId": { "type": ["integer", "null"] },
+          "toCountryId": {
+            "type": ["integer", "null"],
+            "description": "Destination country. `null` when the rule is for a country group."
+          },
           "toCountryGroupId": { "type": ["integer", "null"] },
           "priority": {
             "type": "integer",
             "minimum": 0,
-            "description": "Higher = more specific. Used to resolve overlapping rules."
+            "description": "When several rules match, the one with the highest value wins. On a tie, the most specific rule wins."
           },
           "documentValidity": {
+            "description": "Minimum passport validity.",
             "anyOf": [
               { "$ref": "#/components/schemas/DocumentValidity" },
               { "type": "null" }
@@ -844,7 +1102,8 @@
           },
           "lastVerifiedAt": {
             "type": ["string", "null"],
-            "format": "date-time"
+            "format": "date-time",
+            "description": "When the rule was last checked against its source. `null` if it has no recorded check."
           },
           "createdAt": { "type": "string", "format": "date-time" },
           "updatedAt": { "type": "string", "format": "date-time" }
@@ -852,14 +1111,9 @@
       },
       "PersonalizedEntryRequirements": {
         "type": "object",
-        "required": ["applicabilityContext"],
+        "required": ["requirement", "applicabilityContext"],
         "properties": {
-          "requirement": {
-            "anyOf": [
-              { "$ref": "#/components/schemas/EntryRequirement" },
-              { "type": "null" }
-            ]
-          },
+          "requirement": { "$ref": "#/components/schemas/EntryRequirement" },
           "applicabilityContext": {
             "type": "object",
             "required": ["isFromMercosur", "countryGroups"],
@@ -872,24 +1126,24 @@
                   "required": ["code", "name"],
                   "properties": {
                     "code": { "type": "string", "example": "mercosur" },
-                    "name": { "type": "string", "example": "MERCOSUR" }
+                    "name": { "type": "string", "example": "Mercosur" }
                   }
                 }
               }
-            }
+            },
+            "description": "Country groups the passport country belongs to."
           },
           "translationMeta": {
-            "anyOf": [
-              {
-                "type": "object",
-                "required": ["languageId", "isFallback"],
-                "properties": {
-                  "languageId": { "type": "integer" },
-                  "isFallback": { "type": "boolean" }
-                }
-              },
-              { "type": "null" }
-            ]
+            "type": "object",
+            "required": ["languageId", "isFallback"],
+            "properties": {
+              "languageId": { "type": "integer" },
+              "isFallback": {
+                "type": "boolean",
+                "description": "`true` when there is no published translation of this rule. Some text can still be translated."
+              }
+            },
+            "description": "Present only when you send `languageId` or `locale`."
           }
         }
       },
@@ -908,11 +1162,11 @@
         "properties": {
           "id": { "type": "integer", "example": 1 },
           "code": { "type": "string", "example": "yellow_fever" },
-          "name": { "type": "string", "example": "Yellow Fever Vaccine" },
+          "name": { "type": "string", "example": "Yellow Fever" },
           "diseaseName": { "type": "string", "example": "Yellow Fever" },
           "whoName": {
             "type": ["string", "null"],
-            "example": "Yellow fever vaccine (live, attenuated)"
+            "example": "Yellow Fever Vaccine"
           },
           "alternativeNames": {
             "type": ["array", "null"],
@@ -952,8 +1206,8 @@
         ],
         "properties": {
           "id": { "type": "integer", "example": 1 },
-          "countryId": { "type": "integer", "example": 76 },
-          "cityId": { "type": ["integer", "null"], "example": 5 },
+          "countryId": { "type": "integer", "example": 20 },
+          "cityId": { "type": ["integer", "null"], "example": null },
           "regionSpecific": { "type": "boolean" },
           "vaccineId": { "type": "integer", "example": 1 },
           "vaccine": {
@@ -974,7 +1228,8 @@
           "sourceUrl": { "type": ["string", "null"] },
           "lastVerifiedAt": {
             "type": ["string", "null"],
-            "format": "date-time"
+            "format": "date-time",
+            "description": "When the requirement was last checked against its source. `null` if it has no recorded check."
           },
           "createdAt": { "type": "string", "format": "date-time" },
           "updatedAt": { "type": "string", "format": "date-time" }
@@ -986,8 +1241,18 @@
         "properties": {
           "page": { "type": "integer", "example": 1 },
           "limit": { "type": "integer", "example": 20 },
-          "total": { "type": "integer", "example": 195 },
-          "totalPages": { "type": "integer", "example": 10 }
+          "total": { "type": "integer", "example": 250 },
+          "totalPages": { "type": "integer", "example": 13 },
+          "hasNextPage": {
+            "type": "boolean",
+            "description": "Returned by `GET /countries`, `GET /cities`, and `GET /cities/nearby` only.",
+            "example": true
+          },
+          "hasPreviousPage": {
+            "type": "boolean",
+            "description": "Returned by `GET /countries`, `GET /cities`, and `GET /cities/nearby` only.",
+            "example": false
+          }
         }
       },
       "PaginatedCountries": {
@@ -1055,29 +1320,60 @@
       },
       "Error": {
         "type": "object",
-        "required": ["statusCode", "code", "message", "timestamp", "path"],
+        "required": ["statusCode", "error", "message", "timestamp", "path"],
         "properties": {
           "statusCode": { "type": "integer", "example": 404 },
-          "code": { "type": "string", "example": "NOT_FOUND" },
+          "error": {
+            "type": "string",
+            "description": "HTTP status name.",
+            "example": "Not Found"
+          },
           "message": {
             "type": "string",
-            "example": "Country with id 9999 not found"
+            "example": "Country with ID 999999 not found"
           },
           "timestamp": {
             "type": "string",
             "format": "date-time",
-            "example": "2026-04-30T10:00:00.000Z"
+            "example": "2026-12-14T17:43:25.693Z"
           },
-          "path": { "type": "string", "example": "/v1/countries/9999" }
+          "path": { "type": "string", "example": "/v1/countries/999999" },
+          "errorCode": {
+            "type": "string",
+            "description": "Stable code for your error handling.",
+            "example": "RESOURCE_NOT_FOUND"
+          },
+          "details": {
+            "type": "object",
+            "description": "Validation messages grouped by field, on some `400` responses.",
+            "additionalProperties": {
+              "type": "array",
+              "items": { "type": "string" }
+            }
+          },
+          "data": {
+            "type": "object",
+            "description": "Extra context for the error. On a monthly quota `429`: `used`, `limit`, `periodStart`, and `periodEnd`.",
+            "additionalProperties": true
+          }
         }
       }
     },
     "responses": {
       "BadRequest": {
-        "description": "Validation failed.",
+        "description": "A parameter is missing, invalid, or not supported by the endpoint.",
         "content": {
           "application/json": {
-            "schema": { "$ref": "#/components/schemas/Error" }
+            "schema": { "$ref": "#/components/schemas/Error" },
+            "example": {
+              "statusCode": 400,
+              "error": "Bad Request",
+              "message": "limit must not be greater than 100",
+              "timestamp": "2026-12-14T17:43:25.021Z",
+              "path": "/v1/countries?limit=500",
+              "errorCode": "VALIDATION_ERROR",
+              "details": { "limit": ["must not be greater than 100"] }
+            }
           }
         }
       },
@@ -1098,10 +1394,45 @@
         }
       },
       "RateLimited": {
-        "description": "Tier quota or burst limit exceeded.",
+        "description": "Monthly quota or request rate exceeded. When the API gateway rejects the request, the body is `{\"message\": \"Too Many Requests\"}`, not the error envelope.",
         "content": {
           "application/json": {
-            "schema": { "$ref": "#/components/schemas/Error" }
+            "schema": {
+              "oneOf": [
+                { "$ref": "#/components/schemas/Error" },
+                { "$ref": "#/components/schemas/GatewayError" }
+              ]
+            },
+            "example": {
+              "statusCode": 429,
+              "error": "Too Many Requests",
+              "message": "Monthly request quota exceeded (1000 of 1000 used)",
+              "timestamp": "2026-12-14T17:43:25.021Z",
+              "path": "/v1/countries",
+              "errorCode": "RATE_LIMIT_EXCEEDED",
+              "data": {
+                "used": 1000,
+                "limit": 1000,
+                "periodStart": "2026-12-01T00:00:00.000Z",
+                "periodEnd": "2027-01-01T00:00:00.000Z"
+              }
+            }
+          }
+        }
+      },
+      "ServerError": {
+        "description": "Unexpected failure on our side.",
+        "content": {
+          "application/json": {
+            "schema": { "$ref": "#/components/schemas/Error" },
+            "example": {
+              "statusCode": 500,
+              "error": "Internal Server Error",
+              "message": "An unexpected error occurred",
+              "timestamp": "2026-12-14T17:43:25.021Z",
+              "path": "/v1/countries",
+              "errorCode": "SERVER_INTERNAL_ERROR"
+            }
           }
         }
       }

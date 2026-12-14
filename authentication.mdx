@@ -17,8 +17,9 @@ API key is **never** valid against dashboard endpoints, and a JWT is
 
 ## API keys
 
-API keys authenticate every public-data request — countries, cities,
-walking tours, entry requirements, and the rest.
+Every request to the public API needs an API key: countries, cities,
+entry requirements, health requirements, and vaccines. The only
+exception is the health check, `GET /v1/health`.
 
 ### Header format
 
@@ -32,9 +33,8 @@ Accept: application/json
 ```
 
 <Warning>
-  Sending multiple `x-api-key` headers on the same request is rejected
-  with `400 Bad Request`. This guards against header-smuggling attempts
-  by upstream proxies.
+  Send exactly one `x-api-key` header per request. Requests with more
+  than one are rejected.
 </Warning>
 
 ### Call the API from your server
@@ -56,20 +56,25 @@ backend, and have your backend call the API with the key.
 - Up to **5 active keys** per account. Revoke unused keys to free a slot.
 - The plaintext key is shown **once** at creation and never persisted in
   recoverable form. Store it in a secrets manager.
-- Names are unique per account — duplicates return `409 Conflict`.
-- Revocation is **soft** (sets `revoked_at`) and idempotent. Revoked
-  keys remain visible in the dashboard for audit but are rejected by
-  the API.
+- Names are unique among your active keys. A duplicate returns
+  `409 Conflict`. You can reuse the name of a revoked key.
+- Names have 1 to 100 characters: letters, digits, spaces, and `-`,
+  `_`, or `.`.
+- You can't undo a revocation. Revoked keys stay visible in the
+  dashboard, but the API rejects them.
 
 ### Rotation
 
-There is no in-place rotation. To rotate:
+To replace a key without downtime:
 
-1. Mint a new key in the dashboard.
-2. Deploy it to your client.
+1. Create a new key in the dashboard.
+2. Deploy it to your server.
 3. Revoke the old key.
 
-Rolling overlap windows are how you avoid downtime.
+If a key leaked, rotate it in the dashboard instead. Rotating creates a
+replacement with the same name and tier and revokes the old key
+immediately, so requests with the old key fail until you deploy the new
+one. Rotating also works when you already have 5 active keys.
 
 ## JWT (developer dashboard)
 
@@ -96,23 +101,24 @@ Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6Ikp...
 
 ## Subscription tiers
 
-Every key carries a tier derived from the account's developer
-subscription. Tiers gate request volume and rate limits.
+Your account's subscription sets the tier of all your keys.
 
-| Tier | Status |
-| --- | --- |
-| **Free** | Default for every signup. No subscription row. |
-| **Growth** | Paid via Stripe checkout from the dashboard. |
-| **Business** | Paid via Stripe checkout from the dashboard. |
+| Tier | Requests per month | How to get it |
+| --- | --- | --- |
+| **Free** | 1,000 | Default for every signup |
+| **Growth** | 500,000 | Stripe checkout from the dashboard |
+| **Business** | 5,000,000 | Stripe checkout from the dashboard |
 
-<Info>
-  **MVP note.** Tier-based rate limiting is staged but not yet enforced
-  at the gateway. Keys are minted with the correct tier and the
-  enforcement layer will roll out without API contract changes — your
-  existing integrations will not need to change when limits go live.
-  Watch the [developer dashboard](https://developer.ceibo.me) for the
-  current per-tier quota.
-</Info>
+- The limit is per account, not per key. All your keys share it, and
+  creating a new key doesn't reset it.
+- The count resets on the first day of each month, at 00:00 UTC.
+- When you reach the limit, requests return `429` until the reset. On
+  Growth and Business you can turn on **Pay-as-you-go** in the
+  dashboard to keep going and pay for the extra requests.
+- Each tier also limits how many requests you can send per second.
+
+See your current usage in the
+[developer dashboard](https://developer.ceibo.me).
 
 ## Errors
 
@@ -129,18 +135,20 @@ with no `x-api-key` header, or with an unknown or revoked key, gets
 | Status | Cause |
 | --- | --- |
 | `403` | Missing, unknown, or revoked API key |
-| `429` | Tier quota or burst limit exceeded |
+| `429` | Monthly quota or request rate exceeded. See [Rate limit responses](/api-reference/introduction#rate-limit-responses) |
 
 A `403` with a valid key usually means the path is wrong, for example
 a missing `/v1` prefix.
 
 ### Developer dashboard endpoints
 
-Dashboard endpoints return the structured error envelope (see
-[API reference / Errors](/api-reference/introduction#errors)):
+A request with a missing or invalid JWT returns `401` with the body
+`{ "message": "Unauthorized" }`. Other errors use the structured error
+envelope (see [API reference / Errors](/api-reference/introduction#errors)):
 
-| Status | Code | Cause |
+| Status | `errorCode` | Cause |
 | --- | --- | --- |
-| `401` | `UNAUTHORIZED` | Missing, malformed, expired, or revoked JWT |
-| `403` | `FORBIDDEN` | Authenticated but not allowed (e.g. anonymous user attempting key management) |
-| `429` | `RATE_LIMIT_EXCEEDED` | Rate limit exceeded |
+| `400` | `VALIDATION_ERROR` | Invalid key name, or you already have 5 active keys |
+| `403` | `AUTH_INSUFFICIENT_PERMISSIONS` | Authenticated but not allowed, for example an anonymous session |
+| `409` | `RESOURCE_CONFLICT` | You already have an active key with that name |
+| `429` | `RATE_LIMIT_EXCEEDED` | Too many requests |

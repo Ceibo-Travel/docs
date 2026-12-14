@@ -1,13 +1,14 @@
 ---
 title: "Travel requirements"
-description: "Visa, health, and document requirements for any origin/destination pair."
+description: "Visa, document, and vaccine requirements by passport and destination."
 icon: "passport"
 ---
 
 The Ceibo travel-requirements API answers the central question travelers
 ask before a trip: **"can I go, and what do I need to bring?"**
 
-It covers four overlapping concerns, exposed as three endpoint families:
+The data is curated from official sources. There are three endpoint
+families:
 
 | Concern | Endpoint family |
 | --- | --- |
@@ -15,68 +16,83 @@ It covers four overlapping concerns, exposed as three endpoint families:
 | Vaccines required or recommended for a destination | [`/health-requirements`](/api-reference/endpoint/list-health-requirements) |
 | Vaccine catalogue and metadata (doses, lead time, immunity duration) | [`/vaccines`](/api-reference/endpoint/list-vaccines) |
 
-## Personalized vs general
+## How rules match a traveler
 
-Entry requirements come in two flavours:
+Each entry requirement is a rule with an origin and a destination:
 
-- **General** — `fromCountryId` is `null`. Apply to every traveler
-  regardless of nationality.
-- **Country-specific** — `fromCountryId` is set. Override the general
-  rule for travelers carrying that passport.
+- The origin is a country (`fromCountryId`), a country group
+  (`fromCountryGroupId`), or everyone, when both are `null`.
+- The destination is a country (`toCountryId`) or a country group
+  (`toCountryGroupId`), such as the Schengen Area.
 
-The API resolves the precedence for you. Call
+You don't need to work out which rule wins. Call
 [`/entry-requirements/personalized`](/api-reference/endpoint/personalized-entry-requirements)
-with the traveler's passport country and destination, and it returns
-the most specific applicable rule plus context about why.
+with the passport country and the destination, and it returns the rule
+that applies. If no rule covers the pair, it returns `404`.
+
+This example asks what an Argentine passport holder (`20`) needs to
+enter Spain (`208`). To find the id of a country, use
+[`/countries?search=`](/api-reference/endpoint/list-countries).
 
 ```bash
-curl "https://api.ceibo.me/v1/entry-requirements/personalized?fromCountryId=10&toCountryId=2" \
+curl "https://api.ceibo.me/v1/entry-requirements/personalized?fromCountryId=20&toCountryId=208" \
   -H "x-api-key: $CEIBO_API_KEY"
 ```
 
-The response wraps the requirement with an `applicabilityContext`
-explaining the matching logic:
+The response has the rule in `requirement`, and the country groups of
+the passport country in `applicabilityContext`. This one is shortened:
 
 ```json
 {
   "requirement": {
-    "id": 1,
-    "fromCountryId": 10,
-    "toCountryId": 2,
+    "id": 38465,
+    "fromCountryId": 20,
+    "toCountryId": null,
+    "toCountryGroupId": 3,
     "visaRequirementType": "visa_free",
     "maxStayDays": 90,
     "documentValidity": { "minimumDays": 180 },
-    "proofOfFunds": "may_be_asked",
-    "returnTicket": "may_be_asked",
-    "lastVerifiedAt": "2026-04-01T00:00:00.000Z"
+    "proofOfFunds": "recommended",
+    "returnTicket": "recommended",
+    "lastVerifiedAt": "2026-08-25T12:09:38.701Z"
   },
   "applicabilityContext": {
     "isFromMercosur": true,
     "countryGroups": [
-      { "code": "mercosur", "name": "MERCOSUR" }
+      { "code": "mercosur", "name": "Mercosur" }
     ]
   }
 }
 ```
 
+Here `toCountryId` is `null` because the rule covers the whole Schengen
+Area, which Spain belongs to.
+
+## Translations
+
+Send `locale` (for example `es` or `pt`) or `languageId` to get
+translated text in the entry and health requirement endpoints. Text with
+no published translation comes back untranslated. On `/personalized`, the
+response adds `translationMeta`, where `isFallback: true` means the rule
+itself has no published translation.
+
 ## Enforcement levels
 
-Each requirement field uses an enforcement vocabulary that captures
-how the rule plays out at the border, not just whether it exists on
-paper:
+`proofOfFunds`, `returnTicket`, `healthInsurance`,
+`proofOfAccommodation`, and the `requirement` field of a health
+requirement use these values. They say whether the rule exists and how
+strictly it is checked at the border:
 
 | Value | Meaning |
 | --- | --- |
-| `required` | Mandatory. Always checked at entry. |
-| `may_be_asked` | Legally required but enforcement is discretionary — the officer decides. |
-| `recommended` | Strongly suggested but not enforced. |
-| `not_required` | Not required for this traveler/destination. |
+| `required_always_checked` | Required, and always checked at entry. |
+| `required_may_ask` | Required, but officers may or may not ask for it. |
+| `recommended` | Not required, but advised. |
+| `not_required_may_ask` | Not required, but officers may still ask for it. |
+| `not_required` | Not required. |
 
-The split between `required` and `may_be_asked` matters in practice:
-proof of funds, return ticket, and accommodation are commonly
-`may_be_asked` rather than universal blockers. Surfacing the
-distinction lets your UI tell travelers what to prepare for, not just
-what is mandatory.
+In an entry requirement these fields can also be `null`, which means
+there is no data. Don't show `null` as "not required".
 
 ## Visa requirement types
 
@@ -88,50 +104,57 @@ The `visaRequirementType` field on an entry requirement uses one of:
 | `visa_on_arrival` | Visa is issued at the border |
 | `e_visa` | Online application; see `visaApplicationUrl` |
 | `eta` | Electronic travel authorization required |
-| `visa_required` | Embassy / consulate visa required in advance |
+| `visa_required` | Visa required in advance |
 | `not_allowed` | Entry not permitted for this passport |
 
 ## Health requirements
 
 `/health-requirements?countryId={id}` returns vaccines required or
-recommended for a destination. Pass `cityId` as well to filter to
-city-specific or general (non-region-specific) requirements only —
-useful for destinations like Iguazu Falls where yellow fever applies
-to the northern jungle but not Buenos Aires.
+recommended for a destination, as a plain array. Some only apply to part
+of the country: those have `regionSpecific: true`, and `notes` says
+where. In Argentina, for example, yellow fever vaccination is recommended
+for the Iguazu Falls area.
 
-Each row references a vaccine by id and includes the enforcement
-level, region scope, and notes. The full vaccine catalogue (doses,
-lead time before travel, booster info) lives at `/vaccines`.
+Add `cityId` to get only the requirements for that city plus the ones
+that apply to the whole country.
+
+Each row includes the basic vaccine data. Full details, such as boosters
+and immunity duration, are at `/vaccines`.
 
 ## Data freshness
 
-Every requirement has a `lastVerifiedAt` timestamp. Records older than
-six months are flagged stale and re-verified by the editorial team.
-Build your UX with `lastVerifiedAt` visible — travelers should be told
-when the source is recent, and when to double-check with an official
-government link before booking.
+`lastVerifiedAt` says when a requirement was last checked against its
+source. It is `null` when there is no recorded check. To list entry
+requirements never checked, or last checked more than six months ago,
+call `/entry-requirements?stale=true`.
+
+Show `lastVerifiedAt` to your users, along with the official links in
+`sourceUrl` and `officialWebsiteUrl`, and tell them to confirm with the
+official source before booking.
 
 ## Useful sequences
 
 ### "Can I go?" check
 
 ```bash
-GET /v1/entry-requirements/personalized?fromCountryId=10&toCountryId=76
-GET /v1/health-requirements?countryId=76
+GET /v1/entry-requirements/personalized?fromCountryId=20&toCountryId=40
+GET /v1/health-requirements?countryId=40
 ```
 
-One call answers visa/funds/document needs; the second fills in
-vaccines.
+The first call answers visa, funds, and document needs for an Argentine
+passport holder going to Brazil. The second adds vaccines.
 
 ### Destination overview
 
 ```bash
-GET /v1/entry-requirements/by-destination/76
-GET /v1/health-requirements?countryId=76
+GET /v1/entry-requirements/by-destination/{id}
+GET /v1/health-requirements?countryId={id}
 ```
 
-For destination pages where you don't yet know the visitor's passport,
-return everything available and let the user pick.
+Use these when you don't know the visitor's passport yet. The first
+returns the rule that applies to every passport. Many destinations don't
+have one and return `404`: ask for the passport country and call
+`/personalized` instead.
 
 ### Vaccine deep-dive
 
@@ -140,6 +163,6 @@ GET /v1/vaccines?q=hepatitis
 GET /v1/vaccines/{id}
 ```
 
-Search the catalogue, then fetch full metadata — doses, immunity
+Search the catalogue, then get one vaccine by id: doses, immunity
 duration, minimum days before travel, and the official information
-URL.
+URL. The search returns up to 20 matches.

@@ -18,7 +18,12 @@
 - The public-API auth header is `x-api-key` (lowercase). The developer dashboard uses a
   Supabase **JWT** in `Authorization: Bearer`.
 - Say **developer dashboard** for `developer.ceibo.me`.
-- Product nouns: **walking tours**, **entry requirements**, **cities & POIs**, **travel docs**.
+- Product nouns for the API: **countries**, **cities**, **entry requirements**,
+  **health requirements**, **vaccines**.
+- The public API has **no walking tours and no points of interest**. Don't say or imply it
+  does. You can mention that the Ceibo travel apps have walking tours if it is clear the API
+  doesn't.
+- The data is **curated from official sources**. Never describe it as AI.
 - Subscription tiers are **Free**, **Growth**, and **Business** (capitalized, in that order).
 
 ## Style preferences
@@ -34,5 +39,8 @@
 
 - The OpenAPI spec (`api-reference/openapi.json`) is the source of truth for endpoints. Don't
   hand-author endpoint parameters or response fields — the reference pages render from the spec.
-- Don't document internal gateway routing or rate-limit enforcement internals beyond the existing
-  MVP notes in `authentication.mdx`.
+- The public endpoints are the GET routes in `externalApi.publicPathPatterns`
+  (`apps/cdk/src/config/prod.ts` in the Ceibo monorepo). Document only those, and check
+  parameters and responses against the API code before you change the spec.
+- Don't document internal gateway routing or rate-limit enforcement internals beyond the
+  tier notes in `authentication.mdx`.
