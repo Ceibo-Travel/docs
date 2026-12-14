@@ -10,7 +10,8 @@
 - Pages are MDX files with YAML frontmatter
 - Configuration lives in `docs.json`
 - Run `mint dev` to preview locally
-- Run `mint broken-links` to check links
+- Before each pull request, run `mint validate` and `mint broken-links`, and fix what they report
+- When a public API change ships, add an `<Update>` to `changelog.mdx` with its release date. Leave out internal changes and security details
 
 ## Terminology
 

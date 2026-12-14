@@ -1,0 +1,92 @@
+---
+title: "Changelog"
+description: "Changes to the public API and API keys, by release date."
+icon: "clock-rotate-left"
+rss: true
+---
+
+This page lists changes that affect how you use the API. Dates are the
+release dates, in UTC. Filter by tag, or subscribe with the RSS button.
+
+<Update label="December 9, 2026" description="API 0.196.0" tags={["Cities"]}>
+  ## City names in Portuguese
+
+  `nameTranslations` on cities now includes Portuguese (`pt`) for cities
+  whose Portuguese name is different. For example, Munich has `Munique`.
+</Update>
+
+<Update label="December 1, 2026" description="API 0.189.0" tags={["Limits"]}>
+  ## Exact monthly limit on Free
+
+  Free accounts now stop at exactly 1,000 requests per month. Requests
+  that get a `429` don't count toward the limit.
+</Update>
+
+<Update label="November 28, 2026" description="API 0.183.0" tags={["Countries", "Entry requirements"]}>
+  ## Next and previous page flags on countries
+
+  `meta` on `/countries` now has `hasNextPage` and `hasPreviousPage`, like
+  `/cities`.
+
+  ## Clearer 404 for destinations without a general rule
+
+  `/entry-requirements/by-destination/{id}` now says in `message` whether
+  the country doesn't exist or only has rules per passport. In the second
+  case, it points you to `/entry-requirements/personalized`.
+</Update>
+
+<Update label="November 25, 2026" description="API 0.178.0" tags={["Pagination", "Errors"]}>
+  ## Empty page after the last one
+
+  If you ask for a page past the last one, you now get `200` with an empty
+  `data` array. Before, it could return `500`.
+
+  ## 503 for temporary outages
+
+  Countries and cities now return `503` with `EXTERNAL_UNAVAILABLE` when
+  our database is temporarily unavailable. Wait a moment and retry.
+</Update>
+
+<Update label="November 7, 2026" description="API 0.138.0" tags={["Pagination", "Errors"]}>
+  ## 400 for invalid page and limit
+
+  A `page` or `limit` below 1 now returns `400` on every endpoint. Some
+  endpoints returned `500` before.
+
+  ## Stricter numbers
+
+  Ids and other numeric parameters must be plain decimal numbers. Values
+  such as `0x10` or `1e3` now return `400`.
+</Update>
+
+<Update label="October 23, 2026" description="API 0.92.0" tags={["API keys"]}>
+  ## Rotate an API key
+
+  You can rotate a key in the
+  [developer dashboard](https://developer.ceibo.me). You get a new key with
+  the same name and tier, and the old key stops working immediately. See
+  [Rotation](/authentication#rotation).
+</Update>
+
+<Update label="October 17, 2026" description="API 0.64.0" tags={["Cities"]}>
+  ## Translated city names
+
+  Cities now have `nameTranslations`, an object with the city name by
+  language code. Cities with no translation return an empty object: use
+  `name` for those.
+</Update>
+
+<Update label="October 14, 2026" description="API 0.59.0" tags={["Cities"]}>
+  ## Photo credits on cities
+
+  Cities now have `imageAttribution`, with the author, license, and source
+  of the photo. When it isn't `null`, show the credit wherever you show
+  the photo.
+</Update>
+
+<Update label="September 23, 2026" description="API 0.46.34" tags={["Countries", "Cities"]}>
+  ## Primary photos
+
+  Lists of countries and cities now include `primaryImageUrl`, the main
+  photo of each place. It is `null` when there is no photo.
+</Update>

@@ -18,7 +18,7 @@ welcome.
 2. Install the Mintlify CLI: `npm i -g mint`.
 3. Create a branch for your changes.
 4. Run `mint dev` from the repo root and preview at `http://localhost:3000`.
-5. Validate links: `mint broken-links`.
+5. Before each pull request, run `mint validate` and `mint broken-links`, and fix what they report.
 6. Commit and open a pull request.
 
 See the project [README](./README.md) for the full repository layout

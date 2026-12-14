@@ -8,6 +8,18 @@
     "dark": "#C54E40"
   },
   "favicon": "/favicon.svg",
+  "thumbnails": {
+    "preset": "headline",
+    "appearance": "light",
+    "fonts": {
+      "family": "Montserrat"
+    }
+  },
+  "api": {
+    "examples": {
+      "prefill": true
+    }
+  },
   "navigation": {
     "tabs": [
       {
@@ -26,6 +38,12 @@
             "group": "Concepts",
             "pages": [
               "travel-requirements"
+            ]
+          },
+          {
+            "group": "Updates",
+            "pages": [
+              "changelog"
             ]
           }
         ]
