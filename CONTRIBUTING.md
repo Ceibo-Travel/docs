@@ -10,7 +10,8 @@ welcome.
 
 1. Navigate to the page you want to edit.
 2. Click the pencil icon (Edit this file).
-3. Make your changes and open a pull request.
+3. Make your changes and open a pull request. If you can't run the checks
+   in option 2, say so in the pull request and a maintainer will run them.
 
 ### Option 2: Local development
 
@@ -18,7 +19,7 @@ welcome.
 2. Install the Mintlify CLI: `npm i -g mint`.
 3. Create a branch for your changes.
 4. Run `mint dev` from the repo root and preview at `http://localhost:3000`.
-5. Validate links: `mint broken-links`.
+5. Before each pull request, run `mint validate` and `mint broken-links`, and fix what they report.
 6. Commit and open a pull request.
 
 See the project [README](./README.md) for the full repository layout

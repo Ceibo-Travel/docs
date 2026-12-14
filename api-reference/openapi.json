@@ -27,7 +27,8 @@
             "in": "query",
             "description": "Text to match against the country name in any available language, the local name, and the ISO codes. Ignores accents and case in names. Short terms can match ISO codes of other countries.",
             "required": false,
-            "schema": { "type": "string", "minLength": 1, "maxLength": 100 }
+            "schema": { "type": "string", "minLength": 1, "maxLength": 100 },
+            "example": "argentina"
           },
           {
             "name": "continent",
@@ -86,7 +87,39 @@
             "description": "Paginated list of countries.",
             "content": {
               "application/json": {
-                "schema": { "$ref": "#/components/schemas/PaginatedCountries" }
+                "schema": { "$ref": "#/components/schemas/PaginatedCountries" },
+                "example": {
+                  "data": [
+                    {
+                      "id": 20,
+                      "name": "Argentina",
+                      "iso2": "AR",
+                      "iso3": "ARG",
+                      "localName": "Argentina",
+                      "nameTranslations": {
+                        "pt": "Argentina",
+                        "es": "Argentina"
+                      },
+                      "continent": "South America",
+                      "officialVisaPage": "http://www.migraciones.gov.ar/accesible/indexdnm.php?visas",
+                      "primaryLanguageId": 104,
+                      "holidaysWebsiteUrl": "https://www.argentina.gob.ar/interior/feriados-nacionales-2025",
+                      "officialWebsiteUrl": "https://www.argentina.gob.ar/interior/migraciones",
+                      "slug": "argentina",
+                      "entityType": "sovereign_state",
+                      "passportIssuerId": null,
+                      "primaryImageUrl": "https://media.ceibo.me/images/country/20/gallery/6cbe5c26-2a41-4c89-ae54-923de5f28712-photo-1790187912912.jpg"
+                    }
+                  ],
+                  "meta": {
+                    "page": 1,
+                    "limit": 1,
+                    "total": 1,
+                    "totalPages": 1,
+                    "hasNextPage": false,
+                    "hasPreviousPage": false
+                  }
+                }
               }
             }
           },
@@ -107,7 +140,8 @@
             "name": "id",
             "in": "path",
             "required": true,
-            "schema": { "type": "integer" }
+            "schema": { "type": "integer" },
+            "example": 20
           }
         ],
         "responses": {
@@ -115,7 +149,23 @@
             "description": "The country.",
             "content": {
               "application/json": {
-                "schema": { "$ref": "#/components/schemas/Country" }
+                "schema": { "$ref": "#/components/schemas/Country" },
+                "example": {
+                  "id": 20,
+                  "name": "Argentina",
+                  "iso2": "AR",
+                  "iso3": "ARG",
+                  "localName": "Argentina",
+                  "nameTranslations": { "pt": "Argentina", "es": "Argentina" },
+                  "continent": "South America",
+                  "officialVisaPage": "http://www.migraciones.gov.ar/accesible/indexdnm.php?visas",
+                  "primaryLanguageId": 104,
+                  "holidaysWebsiteUrl": "https://www.argentina.gob.ar/interior/feriados-nacionales-2025",
+                  "officialWebsiteUrl": "https://www.argentina.gob.ar/interior/migraciones",
+                  "slug": "argentina",
+                  "entityType": "sovereign_state",
+                  "passportIssuerId": null
+                }
               }
             }
           },
@@ -137,7 +187,8 @@
             "name": "countryId",
             "in": "query",
             "required": false,
-            "schema": { "type": "integer", "minimum": 1 }
+            "schema": { "type": "integer", "minimum": 1 },
+            "example": 20
           },
           {
             "name": "search",
@@ -201,7 +252,40 @@
             "description": "Paginated list of cities.",
             "content": {
               "application/json": {
-                "schema": { "$ref": "#/components/schemas/PaginatedCities" }
+                "schema": { "$ref": "#/components/schemas/PaginatedCities" },
+                "example": {
+                  "data": [
+                    {
+                      "id": 15,
+                      "name": "Buenos Aires",
+                      "nameTranslations": {},
+                      "countryId": 20,
+                      "location": {
+                        "latitude": -34.6037389,
+                        "longitude": -58.3815704
+                      },
+                      "zoom": 13,
+                      "description": "Argentina's capital on the Río de la Plata: tango in San Telmo, the colourful houses of La Boca, Recoleta Cemetery and the Plaza de Mayo.",
+                      "imageUrl": "https://media.ceibo.me/images/city/15/gallery/4c6408a7-40d5-4190-8135-85dca7fa1057-photo-1792514907833.jpg",
+                      "imageAttribution": null,
+                      "timezone": "America/Argentina/Buenos_Aires",
+                      "officialUrl": null,
+                      "wikidataId": "Q1486",
+                      "isCapital": true,
+                      "slug": "buenos-aires-ar",
+                      "createdAt": "2024-06-12T00:56:26.643Z",
+                      "primaryImageUrl": "https://media.ceibo.me/images/city/15/gallery/4c6408a7-40d5-4190-8135-85dca7fa1057-photo-1792514907833.jpg"
+                    }
+                  ],
+                  "meta": {
+                    "page": 1,
+                    "limit": 1,
+                    "total": 463,
+                    "totalPages": 463,
+                    "hasNextPage": true,
+                    "hasPreviousPage": false
+                  }
+                }
               }
             }
           },
@@ -227,7 +311,8 @@
               "format": "double",
               "minimum": -90,
               "maximum": 90
-            }
+            },
+            "example": -34.6037
           },
           {
             "name": "longitude",
@@ -238,19 +323,16 @@
               "format": "double",
               "minimum": -180,
               "maximum": 180
-            }
+            },
+            "example": -58.3816
           },
           {
             "name": "radiusKm",
             "in": "query",
             "description": "Search radius in kilometers.",
             "required": true,
-            "schema": {
-              "type": "number",
-              "minimum": 0.1,
-              "maximum": 1000,
-              "example": 50
-            }
+            "schema": { "type": "number", "minimum": 0.1, "maximum": 1000 },
+            "example": 50
           },
           {
             "name": "page",
@@ -275,7 +357,39 @@
             "description": "Paginated cities within range, ordered by distance.",
             "content": {
               "application/json": {
-                "schema": { "$ref": "#/components/schemas/PaginatedCities" }
+                "schema": { "$ref": "#/components/schemas/PaginatedCities" },
+                "example": {
+                  "data": [
+                    {
+                      "id": 15,
+                      "name": "Buenos Aires",
+                      "nameTranslations": {},
+                      "countryId": 20,
+                      "location": {
+                        "latitude": -34.6037389,
+                        "longitude": -58.3815704
+                      },
+                      "zoom": 13,
+                      "description": "Argentina's capital on the Río de la Plata: tango in San Telmo, the colourful houses of La Boca, Recoleta Cemetery and the Plaza de Mayo.",
+                      "imageUrl": "https://media.ceibo.me/images/city/15/gallery/4c6408a7-40d5-4190-8135-85dca7fa1057-photo-1792514907833.jpg",
+                      "imageAttribution": null,
+                      "timezone": "America/Argentina/Buenos_Aires",
+                      "officialUrl": null,
+                      "isCapital": true,
+                      "slug": "buenos-aires-ar",
+                      "createdAt": "2024-06-12T00:56:26.643Z",
+                      "primaryImageUrl": "https://media.ceibo.me/images/city/15/gallery/4c6408a7-40d5-4190-8135-85dca7fa1057-photo-1792514907833.jpg"
+                    }
+                  ],
+                  "meta": {
+                    "page": 1,
+                    "limit": 1,
+                    "total": 2,
+                    "totalPages": 2,
+                    "hasNextPage": true,
+                    "hasPreviousPage": false
+                  }
+                }
               }
             }
           },
@@ -297,14 +411,16 @@
             "in": "query",
             "description": "Destination country id. Returns only rules written for that country, not rules written for a group it belongs to.",
             "required": false,
-            "schema": { "type": "integer" }
+            "schema": { "type": "integer" },
+            "example": 40
           },
           {
             "name": "fromCountryId",
             "in": "query",
             "description": "Passport country id. Returns only rules written for that country, not rules written for a group it belongs to.",
             "required": false,
-            "schema": { "type": "integer" }
+            "schema": { "type": "integer" },
+            "example": 20
           },
           {
             "name": "toCountryGroupId",
@@ -339,7 +455,7 @@
             "in": "query",
             "description": "Language as an ISO 639 code, for example `es` or `pt`. Used when `languageId` is not set. An unknown code returns `400`.",
             "required": false,
-            "schema": { "type": "string", "example": "es" }
+            "schema": { "type": "string" }
           },
           {
             "name": "page",
@@ -366,6 +482,54 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/PaginatedEntryRequirements"
+                },
+                "example": {
+                  "data": [
+                    {
+                      "id": 38964,
+                      "fromCountryId": 20,
+                      "fromCountryGroupId": null,
+                      "toCountryId": 40,
+                      "toCountryGroupId": null,
+                      "priority": 0,
+                      "documentValidity": { "minimumDays": 180 },
+                      "proofOfFunds": "recommended",
+                      "proofOfFundsDetails": null,
+                      "proofOfFundsAmountUsd": null,
+                      "proofOfFundsSourceUrl": "https://www.gov.br/mre/pt-br/assuntos/portal-consular/qgrv-simples-ing-15jan26.pdf",
+                      "proofOfFundsAmountLocal": null,
+                      "proofOfFundsCurrencyId": null,
+                      "returnTicket": "recommended",
+                      "returnTicketDetails": null,
+                      "returnTicketSourceUrl": "https://www.gov.br/mre/pt-br/assuntos/portal-consular/qgrv-simples-ing-15jan26.pdf",
+                      "healthInsurance": "recommended",
+                      "healthInsuranceDetails": "Travelers coming from countries where yellow fever is endemic are required by Brazil to present a Yellow Fever Vaccination Certificate. May require prescription for both Malaria and Diarrhea medication.",
+                      "healthInsuranceCoverageUsd": null,
+                      "healthInsuranceSourceUrl": "https://www.gov.br/mre/pt-br/assuntos/portal-consular/qgrv-simples-ing-15jan26.pdf",
+                      "customsDeclarationRequired": false,
+                      "customsDeclarationDetails": null,
+                      "customsDeclarationUrl": "https://www.gov.br/mre/pt-br/assuntos/portal-consular/qgrv-simples-ing-15jan26.pdf",
+                      "proofOfAccommodation": null,
+                      "proofOfAccommodationDetails": null,
+                      "proofOfAccommodationSourceUrl": "https://www.gov.br/mre/pt-br/assuntos/portal-consular/qgrv-simples-ing-15jan26.pdf",
+                      "visaRequirementType": "visa_free",
+                      "maxStayDays": 90,
+                      "generalNotes": "Travel registration is completed by filling out the immigration card (“cartão de entrada/saída”) provided at Brazilian Federal Police stations at border crossings, ports, and airports, along with the corresponding travel document or visa, if necessary.\n\nYou can access with Civil Identitiy Card.",
+                      "sourceUrl": "https://www.gov.br/mre/pt-br/assuntos/portal-consular/qgrv-simples-ing-15jan26.pdf",
+                      "officialWebsiteUrl": "https://www.gov.br/mre/pt-br/consulado-buenos-aires/vistos-1/importante/como-solicitar-um-visto",
+                      "visaApplicationUrl": null,
+                      "visaProcessingDays": null,
+                      "lastVerifiedAt": null,
+                      "createdAt": "2026-04-07T18:07:51.371Z",
+                      "updatedAt": "2026-04-07T18:07:51.371Z"
+                    }
+                  ],
+                  "meta": {
+                    "page": 1,
+                    "limit": 1,
+                    "total": 1,
+                    "totalPages": 1
+                  }
                 }
               }
             }
@@ -387,14 +551,16 @@
             "in": "query",
             "description": "Traveler's passport country.",
             "required": true,
-            "schema": { "type": "integer" }
+            "schema": { "type": "integer" },
+            "example": 20
           },
           {
             "name": "toCountryId",
             "in": "query",
             "description": "Destination country.",
             "required": true,
-            "schema": { "type": "integer" }
+            "schema": { "type": "integer" },
+            "example": 208
           },
           {
             "name": "languageId",
@@ -408,7 +574,7 @@
             "in": "query",
             "description": "Language as an ISO 639 code, for example `es` or `pt`. Used when `languageId` is not set. An unknown code returns `400`.",
             "required": false,
-            "schema": { "type": "string", "example": "es" }
+            "schema": { "type": "string" }
           }
         ],
         "responses": {
@@ -418,6 +584,52 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/PersonalizedEntryRequirements"
+                },
+                "example": {
+                  "requirement": {
+                    "id": 38465,
+                    "fromCountryId": 20,
+                    "fromCountryGroupId": null,
+                    "toCountryId": null,
+                    "toCountryGroupId": 3,
+                    "priority": 2,
+                    "documentValidity": { "minimumDays": 180 },
+                    "proofOfFunds": "recommended",
+                    "proofOfFundsDetails": "Proof of sufficient funds isn't legally required here, but it's a good idea to carry bank statements or cash in case an officer asks informally.",
+                    "proofOfFundsAmountUsd": null,
+                    "proofOfFundsSourceUrl": "https://home-affairs.ec.europa.eu/policies/schengen/visa-policy/applying-schengen-visa_en",
+                    "proofOfFundsAmountLocal": null,
+                    "proofOfFundsCurrencyId": null,
+                    "returnTicket": "recommended",
+                    "returnTicketDetails": "A return or onward ticket isn't legally required here, but it's worth having one on hand in case it's asked for informally.",
+                    "returnTicketSourceUrl": "https://home-affairs.ec.europa.eu/policies/schengen/visa-policy/applying-schengen-visa_en",
+                    "healthInsurance": "recommended",
+                    "healthInsuranceDetails": "Health insurance is recommended but not required for this destination. It's a good idea to have documentation available just in case. Tip: coverage may already be included in your health plan or some credit cards — check before buying a separate policy.",
+                    "healthInsuranceCoverageUsd": null,
+                    "healthInsuranceSourceUrl": "https://home-affairs.ec.europa.eu/policies/schengen/visa-policy/applying-schengen-visa_en",
+                    "customsDeclarationRequired": false,
+                    "customsDeclarationDetails": null,
+                    "customsDeclarationUrl": null,
+                    "proofOfAccommodation": "recommended",
+                    "proofOfAccommodationDetails": "Proof of accommodation isn't legally required here, but it's a good idea to carry a hotel reservation or invitation letter in case it's asked for informally.",
+                    "proofOfAccommodationSourceUrl": "https://home-affairs.ec.europa.eu/policies/schengen/visa-policy/applying-schengen-visa_en",
+                    "visaRequirementType": "visa_free",
+                    "maxStayDays": 90,
+                    "generalNotes": null,
+                    "sourceUrl": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX%3A02018R1806-20251230",
+                    "officialWebsiteUrl": "https://home-affairs.ec.europa.eu/policies/migration-and-asylum/eu-immigration-portal_en",
+                    "visaApplicationUrl": null,
+                    "visaProcessingDays": null,
+                    "lastVerifiedAt": "2026-08-25T12:09:38.701Z",
+                    "createdAt": "2026-04-01T13:17:23.191Z",
+                    "updatedAt": "2026-04-01T13:17:23.191Z"
+                  },
+                  "applicabilityContext": {
+                    "isFromMercosur": true,
+                    "countryGroups": [
+                      { "code": "mercosur", "name": "Mercosur" }
+                    ]
+                  }
                 }
               }
             }
@@ -441,7 +653,8 @@
             "in": "path",
             "description": "Destination country id.",
             "required": true,
-            "schema": { "type": "integer" }
+            "schema": { "type": "integer" },
+            "example": 53
           },
           {
             "name": "languageId",
@@ -455,7 +668,7 @@
             "in": "query",
             "description": "Language as an ISO 639 code, for example `es` or `pt`. Used when `languageId` is not set. An unknown code returns `400`.",
             "required": false,
-            "schema": { "type": "string", "example": "es" }
+            "schema": { "type": "string" }
           }
         ],
         "responses": {
@@ -463,7 +676,45 @@
             "description": "The general requirement for this destination.",
             "content": {
               "application/json": {
-                "schema": { "$ref": "#/components/schemas/EntryRequirement" }
+                "schema": { "$ref": "#/components/schemas/EntryRequirement" },
+                "example": {
+                  "id": 10367,
+                  "fromCountryId": null,
+                  "fromCountryGroupId": null,
+                  "toCountryId": 53,
+                  "toCountryGroupId": null,
+                  "priority": 0,
+                  "documentValidity": { "minimumDays": 180 },
+                  "proofOfFunds": "required_may_ask",
+                  "proofOfFundsDetails": null,
+                  "proofOfFundsAmountUsd": null,
+                  "proofOfFundsSourceUrl": "https://www.consulado.gob.cl/autorizacion-previa-o-visa",
+                  "proofOfFundsAmountLocal": null,
+                  "proofOfFundsCurrencyId": null,
+                  "returnTicket": "recommended",
+                  "returnTicketDetails": null,
+                  "returnTicketSourceUrl": "https://www.consulado.gob.cl/autorizacion-previa-o-visa",
+                  "healthInsurance": "recommended",
+                  "healthInsuranceDetails": null,
+                  "healthInsuranceCoverageUsd": null,
+                  "healthInsuranceSourceUrl": "https://www.consulado.gob.cl/autorizacion-previa-o-visa",
+                  "customsDeclarationRequired": true,
+                  "customsDeclarationDetails": "Travelers entering Chile as tourists may stay for up to 90 days under a temporary stay permit granted upon entry. For stays exceeding 90 days, a temporary residence permit must be requested with the Chilean immigration authorities. Upon arrival, visitors receive a tourist card, which must be kept during the stay and presented at departure. This card also allows tourists to be exempt from the 19% VAT on eligible accommodation services.",
+                  "customsDeclarationUrl": "https://dj.sag.gob.cl/",
+                  "proofOfAccommodation": "required_may_ask",
+                  "proofOfAccommodationDetails": null,
+                  "proofOfAccommodationSourceUrl": "https://www.consulado.gob.cl/autorizacion-previa-o-visa",
+                  "visaRequirementType": "evisa",
+                  "maxStayDays": 90,
+                  "generalNotes": null,
+                  "sourceUrl": "https://www.consulado.gob.cl/cuadro-de-visas-y-aranceles-de-chile",
+                  "officialWebsiteUrl": "https://www.consulado.gob.cl/",
+                  "visaApplicationUrl": "https://tramites.minrel.gov.cl/",
+                  "visaProcessingDays": 20,
+                  "lastVerifiedAt": null,
+                  "createdAt": "2026-01-21T15:26:00.458Z",
+                  "updatedAt": "2026-08-12T19:27:45.612Z"
+                }
               }
             }
           },
@@ -483,7 +734,8 @@
             "name": "id",
             "in": "path",
             "required": true,
-            "schema": { "type": "integer" }
+            "schema": { "type": "integer" },
+            "example": 38465
           },
           {
             "name": "languageId",
@@ -497,7 +749,7 @@
             "in": "query",
             "description": "Language as an ISO 639 code, for example `es` or `pt`. Used when `languageId` is not set. An unknown code returns `400`.",
             "required": false,
-            "schema": { "type": "string", "example": "es" }
+            "schema": { "type": "string" }
           }
         ],
         "responses": {
@@ -505,7 +757,45 @@
             "description": "The entry requirement.",
             "content": {
               "application/json": {
-                "schema": { "$ref": "#/components/schemas/EntryRequirement" }
+                "schema": { "$ref": "#/components/schemas/EntryRequirement" },
+                "example": {
+                  "id": 38465,
+                  "fromCountryId": 20,
+                  "fromCountryGroupId": null,
+                  "toCountryId": null,
+                  "toCountryGroupId": 3,
+                  "priority": 2,
+                  "documentValidity": { "minimumDays": 180 },
+                  "proofOfFunds": "recommended",
+                  "proofOfFundsDetails": null,
+                  "proofOfFundsAmountUsd": null,
+                  "proofOfFundsSourceUrl": "https://home-affairs.ec.europa.eu/policies/schengen/visa-policy/applying-schengen-visa_en",
+                  "proofOfFundsAmountLocal": null,
+                  "proofOfFundsCurrencyId": null,
+                  "returnTicket": "recommended",
+                  "returnTicketDetails": null,
+                  "returnTicketSourceUrl": "https://home-affairs.ec.europa.eu/policies/schengen/visa-policy/applying-schengen-visa_en",
+                  "healthInsurance": "recommended",
+                  "healthInsuranceDetails": null,
+                  "healthInsuranceCoverageUsd": null,
+                  "healthInsuranceSourceUrl": "https://home-affairs.ec.europa.eu/policies/schengen/visa-policy/applying-schengen-visa_en",
+                  "customsDeclarationRequired": false,
+                  "customsDeclarationDetails": null,
+                  "customsDeclarationUrl": null,
+                  "proofOfAccommodation": "recommended",
+                  "proofOfAccommodationDetails": null,
+                  "proofOfAccommodationSourceUrl": "https://home-affairs.ec.europa.eu/policies/schengen/visa-policy/applying-schengen-visa_en",
+                  "visaRequirementType": "visa_free",
+                  "maxStayDays": 90,
+                  "generalNotes": null,
+                  "sourceUrl": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX%3A02018R1806-20251230",
+                  "officialWebsiteUrl": "https://home-affairs.ec.europa.eu/policies/migration-and-asylum/eu-immigration-portal_en",
+                  "visaApplicationUrl": null,
+                  "visaProcessingDays": null,
+                  "lastVerifiedAt": "2026-08-25T12:09:38.701Z",
+                  "createdAt": "2026-04-01T13:17:23.191Z",
+                  "updatedAt": "2026-04-01T13:17:23.191Z"
+                }
               }
             }
           },
@@ -527,7 +817,8 @@
             "in": "query",
             "description": "Destination country id. When set, the response is an array and `page`, `limit`, `sortBy`, and `sortOrder` are ignored.",
             "required": false,
-            "schema": { "type": "integer" }
+            "schema": { "type": "integer" },
+            "example": 20
           },
           {
             "name": "cityId",
@@ -570,7 +861,7 @@
             "in": "query",
             "description": "Language as an ISO 639 code, for example `es` or `pt`. Used when `languageId` is not set. An unknown code returns `400`.",
             "required": false,
-            "schema": { "type": "string", "example": "es" }
+            "schema": { "type": "string" }
           },
           {
             "name": "page",
@@ -608,7 +899,185 @@
                       }
                     }
                   ]
-                }
+                },
+                "example": [
+                  {
+                    "id": 1,
+                    "countryId": 20,
+                    "cityId": null,
+                    "regionSpecific": true,
+                    "vaccineId": 1,
+                    "vaccine": {
+                      "id": 1,
+                      "code": "yellow_fever",
+                      "name": "Yellow Fever",
+                      "diseaseName": "Yellow Fever",
+                      "dosesRequired": 1,
+                      "minimumDaysBeforeTravel": 10
+                    },
+                    "requirement": "recommended",
+                    "circumstances": "Yellow fever vaccination recommended but not required for Iguazu Falls area",
+                    "notes": "Recommended if visiting Iguazu Falls or northern jungle regions near Brazil/Paraguay borders",
+                    "sourceUrl": null,
+                    "lastVerifiedAt": "2025-10-28T15:22:09.483Z",
+                    "createdAt": "2025-10-28T15:22:09.483Z",
+                    "updatedAt": "2025-10-28T15:22:09.483Z"
+                  },
+                  {
+                    "id": 35,
+                    "countryId": 20,
+                    "cityId": null,
+                    "regionSpecific": false,
+                    "vaccineId": 11,
+                    "vaccine": {
+                      "id": 11,
+                      "code": "covid_19",
+                      "name": "COVID-19",
+                      "diseaseName": "COVID-19",
+                      "dosesRequired": 2,
+                      "minimumDaysBeforeTravel": 14
+                    },
+                    "requirement": "recommended",
+                    "circumstances": "Recommended for all travelers.",
+                    "notes": null,
+                    "sourceUrl": "https://www.cdc.gov/covid/index.html",
+                    "lastVerifiedAt": null,
+                    "createdAt": "2026-04-23T11:39:16.492Z",
+                    "updatedAt": "2026-04-23T11:39:16.492Z"
+                  },
+                  {
+                    "id": 36,
+                    "countryId": 20,
+                    "cityId": null,
+                    "regionSpecific": false,
+                    "vaccineId": 2,
+                    "vaccine": {
+                      "id": 2,
+                      "code": "hepatitis_a",
+                      "name": "Hepatitis A",
+                      "diseaseName": "Hepatitis A",
+                      "dosesRequired": 2,
+                      "minimumDaysBeforeTravel": 14
+                    },
+                    "requirement": "recommended",
+                    "circumstances": "Recommended for unvaccinated travelers ≥1 year old. Infants 6–11 months should also be vaccinated.",
+                    "notes": null,
+                    "sourceUrl": "https://www.cdc.gov/hepatitis-a/index.html",
+                    "lastVerifiedAt": null,
+                    "createdAt": "2026-04-23T11:39:16.840Z",
+                    "updatedAt": "2026-04-23T11:39:16.840Z"
+                  },
+                  {
+                    "id": 37,
+                    "countryId": 20,
+                    "cityId": null,
+                    "regionSpecific": false,
+                    "vaccineId": 3,
+                    "vaccine": {
+                      "id": 3,
+                      "code": "hepatitis_b",
+                      "name": "Hepatitis B",
+                      "diseaseName": "Hepatitis B",
+                      "dosesRequired": 3,
+                      "minimumDaysBeforeTravel": 21
+                    },
+                    "requirement": "recommended",
+                    "circumstances": "Recommended for unvaccinated travelers under 60. Travelers 60+ may get vaccinated.",
+                    "notes": null,
+                    "sourceUrl": "https://www.cdc.gov/hepatitis-b/about/index.html",
+                    "lastVerifiedAt": null,
+                    "createdAt": "2026-04-23T11:39:17.143Z",
+                    "updatedAt": "2026-04-23T11:39:17.143Z"
+                  },
+                  {
+                    "id": 38,
+                    "countryId": 20,
+                    "cityId": null,
+                    "regionSpecific": false,
+                    "vaccineId": 28,
+                    "vaccine": {
+                      "id": 28,
+                      "code": "f_tifoidea",
+                      "name": "F. Tifoidea",
+                      "diseaseName": "F. Tifoidea",
+                      "dosesRequired": 1,
+                      "minimumDaysBeforeTravel": 14
+                    },
+                    "requirement": "recommended",
+                    "circumstances": "Recommended especially for travelers visiting rural areas or smaller cities.",
+                    "notes": null,
+                    "sourceUrl": "https://www.cdc.gov/typhoid-fever/about/index.html",
+                    "lastVerifiedAt": null,
+                    "createdAt": "2026-04-23T11:39:17.481Z",
+                    "updatedAt": "2026-04-23T11:39:17.481Z"
+                  },
+                  {
+                    "id": 39,
+                    "countryId": 20,
+                    "cityId": null,
+                    "regionSpecific": false,
+                    "vaccineId": 5,
+                    "vaccine": {
+                      "id": 5,
+                      "code": "rabies",
+                      "name": "Rabies",
+                      "diseaseName": "Rabies",
+                      "dosesRequired": 3,
+                      "minimumDaysBeforeTravel": 29
+                    },
+                    "requirement": "recommended",
+                    "circumstances": "Recommended for travelers working with wildlife or who may contact bats. Rabies present in wildlife and bats.",
+                    "notes": null,
+                    "sourceUrl": "https://www.cdc.gov/rabies/about/index.html",
+                    "lastVerifiedAt": null,
+                    "createdAt": "2026-04-23T11:39:17.792Z",
+                    "updatedAt": "2026-04-23T11:39:17.792Z"
+                  },
+                  {
+                    "id": 40,
+                    "countryId": 20,
+                    "cityId": null,
+                    "regionSpecific": false,
+                    "vaccineId": 10,
+                    "vaccine": {
+                      "id": 10,
+                      "code": "measles",
+                      "name": "Measles, Mumps, Rubella (MMR)",
+                      "diseaseName": "Measles",
+                      "dosesRequired": 2,
+                      "minimumDaysBeforeTravel": 14
+                    },
+                    "requirement": "recommended",
+                    "circumstances": "All international travelers should be fully vaccinated. Cases rising worldwide.",
+                    "notes": null,
+                    "sourceUrl": "https://www.cdc.gov/measles/vaccines/index.html?CDC_AA_refVal=https%3A%2F%2Fwww.cdc.gov%2Fvaccines%2Fvpd%2Fmmr%2Fpublic%2Findex.html",
+                    "lastVerifiedAt": null,
+                    "createdAt": "2026-04-23T11:39:18.097Z",
+                    "updatedAt": "2026-04-23T11:39:18.097Z"
+                  },
+                  {
+                    "id": 41,
+                    "countryId": 20,
+                    "cityId": null,
+                    "regionSpecific": false,
+                    "vaccineId": 33,
+                    "vaccine": {
+                      "id": 33,
+                      "code": "chikungunya",
+                      "name": "Chikungunya",
+                      "diseaseName": "Chikungunya",
+                      "dosesRequired": 1,
+                      "minimumDaysBeforeTravel": 28
+                    },
+                    "requirement": "recommended",
+                    "circumstances": "Recommended for travelers ≥65 years who may spend ≥2 weeks in areas with mosquitoes, or staying ≥6 months.",
+                    "notes": null,
+                    "sourceUrl": "https://www.cdc.gov/chikungunya/about/index.html",
+                    "lastVerifiedAt": null,
+                    "createdAt": "2026-04-23T11:39:18.547Z",
+                    "updatedAt": "2026-04-23T11:39:18.547Z"
+                  }
+                ]
               }
             }
           },
@@ -627,7 +1096,8 @@
             "name": "id",
             "in": "path",
             "required": true,
-            "schema": { "type": "integer" }
+            "schema": { "type": "integer" },
+            "example": 1
           },
           {
             "name": "languageId",
@@ -641,7 +1111,7 @@
             "in": "query",
             "description": "Language as an ISO 639 code, for example `es` or `pt`. Used when `languageId` is not set. An unknown code returns `400`.",
             "required": false,
-            "schema": { "type": "string", "example": "es" }
+            "schema": { "type": "string" }
           }
         ],
         "responses": {
@@ -649,7 +1119,29 @@
             "description": "The health requirement.",
             "content": {
               "application/json": {
-                "schema": { "$ref": "#/components/schemas/HealthRequirement" }
+                "schema": { "$ref": "#/components/schemas/HealthRequirement" },
+                "example": {
+                  "id": 1,
+                  "countryId": 20,
+                  "cityId": null,
+                  "regionSpecific": true,
+                  "vaccineId": 1,
+                  "vaccine": {
+                    "id": 1,
+                    "code": "yellow_fever",
+                    "name": "Yellow Fever",
+                    "diseaseName": "Yellow Fever",
+                    "dosesRequired": 1,
+                    "minimumDaysBeforeTravel": 10
+                  },
+                  "requirement": "recommended",
+                  "circumstances": "Yellow fever vaccination recommended but not required for Iguazu Falls area",
+                  "notes": "Recommended if visiting Iguazu Falls or northern jungle regions near Brazil/Paraguay borders",
+                  "sourceUrl": null,
+                  "lastVerifiedAt": "2025-10-28T15:22:09.483Z",
+                  "createdAt": "2025-10-28T15:22:09.483Z",
+                  "updatedAt": "2025-10-28T15:22:09.483Z"
+                }
               }
             }
           },
@@ -722,6 +1214,32 @@
                       "items": { "$ref": "#/components/schemas/Vaccine" }
                     }
                   ]
+                },
+                "example": {
+                  "data": [
+                    {
+                      "id": 36,
+                      "code": "antrax",
+                      "name": "Ántrax",
+                      "diseaseName": "Ántrax",
+                      "whoName": "AVA vaccine",
+                      "alternativeNames": ["BioThrax"],
+                      "description": null,
+                      "dosesRequired": 5,
+                      "boosterRequired": true,
+                      "immunityDurationDays": 365,
+                      "minimumDaysBeforeTravel": 0,
+                      "officialInfoUrl": "https://www.cdc.gov/vaccines/hcp/current-vis/anthrax.html",
+                      "createdAt": "2026-03-31T16:13:40.416Z",
+                      "updatedAt": "2026-03-31T16:13:40.416Z"
+                    }
+                  ],
+                  "meta": {
+                    "page": 1,
+                    "limit": 1,
+                    "total": 31,
+                    "totalPages": 31
+                  }
                 }
               }
             }
@@ -741,7 +1259,8 @@
             "name": "id",
             "in": "path",
             "required": true,
-            "schema": { "type": "integer" }
+            "schema": { "type": "integer" },
+            "example": 1
           }
         ],
         "responses": {
@@ -749,7 +1268,23 @@
             "description": "The vaccine.",
             "content": {
               "application/json": {
-                "schema": { "$ref": "#/components/schemas/Vaccine" }
+                "schema": { "$ref": "#/components/schemas/Vaccine" },
+                "example": {
+                  "id": 1,
+                  "code": "yellow_fever",
+                  "name": "Yellow Fever",
+                  "diseaseName": "Yellow Fever",
+                  "whoName": "Yellow Fever Vaccine",
+                  "alternativeNames": [],
+                  "description": null,
+                  "dosesRequired": 1,
+                  "boosterRequired": false,
+                  "immunityDurationDays": null,
+                  "minimumDaysBeforeTravel": 10,
+                  "officialInfoUrl": "https://www.who.int/news-room/fact-sheets/detail/yellow-fever",
+                  "createdAt": "2025-10-28T14:12:31.346Z",
+                  "updatedAt": "2025-10-28T14:12:31.346Z"
+                }
               }
             }
           },
