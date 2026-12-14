@@ -1,7 +1,7 @@
 # Ceibo developer docs
 
 The source for [docs.ceibo.me](https://docs.ceibo.me) — public-facing
-documentation for the Ceibo travel platform API.
+documentation for the Ceibo travel data API.
 
 The site covers:
 
@@ -49,8 +49,8 @@ Endpoint pages are stubs — the body is rendered from
 
    ```mdx
    ---
-   title: "List walking tours"
-   openapi: "GET /walking-tours"
+   title: "List countries"
+   openapi: "GET /countries"
    ---
    ```
 
