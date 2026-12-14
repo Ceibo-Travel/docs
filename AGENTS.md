@@ -11,7 +11,7 @@
 - Configuration lives in `docs.json`
 - Run `mint dev` to preview locally
 - Before each pull request, run `mint validate` and `mint broken-links`, and fix what they report
-- When a public API change ships, add an `<Update>` to `changelog.mdx` with its release date. Leave out internal changes and security details
+- When a public API change ships, add an `<Update>` to `changelog.mdx` with its release date, including the plain-text `rss` title, description, and date. Leave out internal changes and security details
 
 ## Terminology
 

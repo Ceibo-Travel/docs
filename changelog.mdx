@@ -8,21 +8,48 @@ rss: true
 This page lists changes that affect how you use the API. Dates are the
 release dates, in UTC. Filter by tag, or subscribe with the RSS button.
 
-<Update label="December 9, 2026" description="API 0.196.0" tags={["Cities"]}>
+<Update
+  label="December 9, 2026"
+  description="API 0.196.0"
+  tags={["Cities"]}
+  rss={{
+    title: "City names in Portuguese",
+    description: "nameTranslations on cities now includes Portuguese (pt) for cities whose Portuguese name is different. For example, Munich has Munique.",
+    date: "2026-12-09"
+  }}
+>
   ## City names in Portuguese
 
   `nameTranslations` on cities now includes Portuguese (`pt`) for cities
   whose Portuguese name is different. For example, Munich has `Munique`.
 </Update>
 
-<Update label="December 1, 2026" description="API 0.189.0" tags={["Limits"]}>
+<Update
+  label="December 1, 2026"
+  description="API 0.189.0"
+  tags={["Limits"]}
+  rss={{
+    title: "Exact monthly limit on Free",
+    description: "Free accounts now stop at exactly 1,000 requests per month. Requests that get a 429 don't count toward the limit.",
+    date: "2026-12-01"
+  }}
+>
   ## Exact monthly limit on Free
 
   Free accounts now stop at exactly 1,000 requests per month. Requests
   that get a `429` don't count toward the limit.
 </Update>
 
-<Update label="November 28, 2026" description="API 0.183.0" tags={["Countries", "Entry requirements"]}>
+<Update
+  label="November 28, 2026"
+  description="API 0.183.0"
+  tags={["Countries", "Entry requirements"]}
+  rss={{
+    title: "Page flags on countries and a clearer 404",
+    description: "meta on /countries now has hasNextPage and hasPreviousPage. The 404 from /entry-requirements/by-destination now says whether the country doesn't exist or only has rules per passport.",
+    date: "2026-11-28"
+  }}
+>
   ## Next and previous page flags on countries
 
   `meta` on `/countries` now has `hasNextPage` and `hasPreviousPage`, like
@@ -35,7 +62,16 @@ release dates, in UTC. Filter by tag, or subscribe with the RSS button.
   case, it points you to `/entry-requirements/personalized`.
 </Update>
 
-<Update label="November 25, 2026" description="API 0.178.0" tags={["Pagination", "Errors"]}>
+<Update
+  label="November 25, 2026"
+  description="API 0.178.0"
+  tags={["Pagination", "Errors"]}
+  rss={{
+    title: "Empty page after the last one, and 503 for outages",
+    description: "A page past the last one now returns 200 with an empty data array. Countries and cities now return 503 with EXTERNAL_UNAVAILABLE when our database is temporarily unavailable.",
+    date: "2026-11-25"
+  }}
+>
   ## Empty page after the last one
 
   If you ask for a page past the last one, you now get `200` with an empty
@@ -47,7 +83,16 @@ release dates, in UTC. Filter by tag, or subscribe with the RSS button.
   our database is temporarily unavailable. Wait a moment and retry.
 </Update>
 
-<Update label="November 7, 2026" description="API 0.138.0" tags={["Pagination", "Errors"]}>
+<Update
+  label="November 7, 2026"
+  description="API 0.138.0"
+  tags={["Pagination", "Errors"]}
+  rss={{
+    title: "400 for invalid page, limit, and ids",
+    description: "A page or limit below 1 now returns 400 on every endpoint. Ids must be plain whole numbers, so values such as 0x10 or 1e3 now return 400.",
+    date: "2026-11-07"
+  }}
+>
   ## 400 for invalid page and limit
 
   A `page` or `limit` below 1 now returns `400` on every endpoint. Some
@@ -59,7 +104,16 @@ release dates, in UTC. Filter by tag, or subscribe with the RSS button.
   `1e3` now return `400`.
 </Update>
 
-<Update label="October 23, 2026" description="API 0.92.0" tags={["API keys"]}>
+<Update
+  label="October 23, 2026"
+  description="API 0.92.0"
+  tags={["API keys"]}
+  rss={{
+    title: "Rotate an API key",
+    description: "You can rotate a key in the developer dashboard. You get a new key with the same name and tier, and the old key stops working immediately.",
+    date: "2026-10-23"
+  }}
+>
   ## Rotate an API key
 
   You can rotate a key in the
@@ -68,7 +122,16 @@ release dates, in UTC. Filter by tag, or subscribe with the RSS button.
   [Rotation](/authentication#rotation).
 </Update>
 
-<Update label="October 17, 2026" description="API 0.64.0" tags={["Cities"]}>
+<Update
+  label="October 17, 2026"
+  description="API 0.64.0"
+  tags={["Cities"]}
+  rss={{
+    title: "Translated city names",
+    description: "Cities now have nameTranslations, an object with the city name by language code. Cities with no translation return an empty object: use name for those.",
+    date: "2026-10-17"
+  }}
+>
   ## Translated city names
 
   Cities now have `nameTranslations`, an object with the city name by
@@ -76,7 +139,16 @@ release dates, in UTC. Filter by tag, or subscribe with the RSS button.
   `name` for those.
 </Update>
 
-<Update label="October 14, 2026" description="API 0.59.0" tags={["Cities"]}>
+<Update
+  label="October 14, 2026"
+  description="API 0.59.0"
+  tags={["Cities"]}
+  rss={{
+    title: "Photo credits on cities",
+    description: "Cities now have imageAttribution, with the author, license, and source of the photo. When it isn't null, show the credit wherever you show the photo.",
+    date: "2026-10-14"
+  }}
+>
   ## Photo credits on cities
 
   Cities now have `imageAttribution`, with the author, license, and source
@@ -84,7 +156,16 @@ release dates, in UTC. Filter by tag, or subscribe with the RSS button.
   the photo.
 </Update>
 
-<Update label="September 23, 2026" description="API 0.46.34" tags={["Countries", "Cities"]}>
+<Update
+  label="September 23, 2026"
+  description="API 0.46.34"
+  tags={["Countries", "Cities"]}
+  rss={{
+    title: "Primary photos",
+    description: "Lists of countries and cities now include primaryImageUrl, the main photo of each place. It is null when there is no photo.",
+    date: "2026-09-23"
+  }}
+>
   ## Primary photos
 
   Lists of countries and cities now include `primaryImageUrl`, the main

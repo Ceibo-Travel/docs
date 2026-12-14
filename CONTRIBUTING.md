@@ -10,7 +10,8 @@ welcome.
 
 1. Navigate to the page you want to edit.
 2. Click the pencil icon (Edit this file).
-3. Make your changes and open a pull request.
+3. Make your changes and open a pull request. If you can't run the checks
+   in option 2, say so in the pull request and a maintainer will run them.
 
 ### Option 2: Local development
 
