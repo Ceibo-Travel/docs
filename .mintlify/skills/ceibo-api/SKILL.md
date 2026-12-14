@@ -114,7 +114,7 @@ Errors from the API use this envelope:
 
 Common `errorCode` values: `VALIDATION_ERROR` (400), `BUSINESS_RULE_VIOLATION` (400,
 `page` or `limit` out of range), `RESOURCE_NOT_FOUND` (404), `RATE_LIMIT_EXCEEDED`
-(429), `SERVER_INTERNAL_ERROR` (500).
+(429), `SERVER_INTERNAL_ERROR` (500), `EXTERNAL_UNAVAILABLE` (503, temporary: retry).
 
 A missing, unknown, or revoked `x-api-key` never reaches this envelope: the
 gateway answers `403` with `{ "message": "Forbidden" }`. Check the key (and the
