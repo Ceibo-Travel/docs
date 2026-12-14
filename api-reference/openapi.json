@@ -113,7 +113,7 @@
                   ],
                   "meta": {
                     "page": 1,
-                    "limit": 20,
+                    "limit": 1,
                     "total": 1,
                     "totalPages": 1,
                     "hasNextPage": false,
@@ -279,9 +279,9 @@
                   ],
                   "meta": {
                     "page": 1,
-                    "limit": 20,
+                    "limit": 1,
                     "total": 463,
-                    "totalPages": 24,
+                    "totalPages": 463,
                     "hasNextPage": true,
                     "hasPreviousPage": false
                   }
@@ -383,10 +383,10 @@
                   ],
                   "meta": {
                     "page": 1,
-                    "limit": 20,
+                    "limit": 1,
                     "total": 2,
-                    "totalPages": 1,
-                    "hasNextPage": false,
+                    "totalPages": 2,
+                    "hasNextPage": true,
                     "hasPreviousPage": false
                   }
                 }
@@ -526,7 +526,7 @@
                   ],
                   "meta": {
                     "page": 1,
-                    "limit": 10,
+                    "limit": 1,
                     "total": 1,
                     "totalPages": 1
                   }
@@ -922,6 +922,160 @@
                     "lastVerifiedAt": "2025-10-28T15:22:09.483Z",
                     "createdAt": "2025-10-28T15:22:09.483Z",
                     "updatedAt": "2025-10-28T15:22:09.483Z"
+                  },
+                  {
+                    "id": 35,
+                    "countryId": 20,
+                    "cityId": null,
+                    "regionSpecific": false,
+                    "vaccineId": 11,
+                    "vaccine": {
+                      "id": 11,
+                      "code": "covid_19",
+                      "name": "COVID-19",
+                      "diseaseName": "COVID-19",
+                      "dosesRequired": 2,
+                      "minimumDaysBeforeTravel": 14
+                    },
+                    "requirement": "recommended",
+                    "circumstances": "Recommended for all travelers.",
+                    "notes": null,
+                    "sourceUrl": "https://www.cdc.gov/covid/index.html",
+                    "lastVerifiedAt": null,
+                    "createdAt": "2026-04-23T11:39:16.492Z",
+                    "updatedAt": "2026-04-23T11:39:16.492Z"
+                  },
+                  {
+                    "id": 36,
+                    "countryId": 20,
+                    "cityId": null,
+                    "regionSpecific": false,
+                    "vaccineId": 2,
+                    "vaccine": {
+                      "id": 2,
+                      "code": "hepatitis_a",
+                      "name": "Hepatitis A",
+                      "diseaseName": "Hepatitis A",
+                      "dosesRequired": 2,
+                      "minimumDaysBeforeTravel": 14
+                    },
+                    "requirement": "recommended",
+                    "circumstances": "Recommended for unvaccinated travelers ≥1 year old. Infants 6–11 months should also be vaccinated.",
+                    "notes": null,
+                    "sourceUrl": "https://www.cdc.gov/hepatitis-a/index.html",
+                    "lastVerifiedAt": null,
+                    "createdAt": "2026-04-23T11:39:16.840Z",
+                    "updatedAt": "2026-04-23T11:39:16.840Z"
+                  },
+                  {
+                    "id": 37,
+                    "countryId": 20,
+                    "cityId": null,
+                    "regionSpecific": false,
+                    "vaccineId": 3,
+                    "vaccine": {
+                      "id": 3,
+                      "code": "hepatitis_b",
+                      "name": "Hepatitis B",
+                      "diseaseName": "Hepatitis B",
+                      "dosesRequired": 3,
+                      "minimumDaysBeforeTravel": 21
+                    },
+                    "requirement": "recommended",
+                    "circumstances": "Recommended for unvaccinated travelers under 60. Travelers 60+ may get vaccinated.",
+                    "notes": null,
+                    "sourceUrl": "https://www.cdc.gov/hepatitis-b/about/index.html",
+                    "lastVerifiedAt": null,
+                    "createdAt": "2026-04-23T11:39:17.143Z",
+                    "updatedAt": "2026-04-23T11:39:17.143Z"
+                  },
+                  {
+                    "id": 38,
+                    "countryId": 20,
+                    "cityId": null,
+                    "regionSpecific": false,
+                    "vaccineId": 28,
+                    "vaccine": {
+                      "id": 28,
+                      "code": "f_tifoidea",
+                      "name": "F. Tifoidea",
+                      "diseaseName": "F. Tifoidea",
+                      "dosesRequired": 1,
+                      "minimumDaysBeforeTravel": 14
+                    },
+                    "requirement": "recommended",
+                    "circumstances": "Recommended especially for travelers visiting rural areas or smaller cities.",
+                    "notes": null,
+                    "sourceUrl": "https://www.cdc.gov/typhoid-fever/about/index.html",
+                    "lastVerifiedAt": null,
+                    "createdAt": "2026-04-23T11:39:17.481Z",
+                    "updatedAt": "2026-04-23T11:39:17.481Z"
+                  },
+                  {
+                    "id": 39,
+                    "countryId": 20,
+                    "cityId": null,
+                    "regionSpecific": false,
+                    "vaccineId": 5,
+                    "vaccine": {
+                      "id": 5,
+                      "code": "rabies",
+                      "name": "Rabies",
+                      "diseaseName": "Rabies",
+                      "dosesRequired": 3,
+                      "minimumDaysBeforeTravel": 29
+                    },
+                    "requirement": "recommended",
+                    "circumstances": "Recommended for travelers working with wildlife or who may contact bats. Rabies present in wildlife and bats.",
+                    "notes": null,
+                    "sourceUrl": "https://www.cdc.gov/rabies/about/index.html",
+                    "lastVerifiedAt": null,
+                    "createdAt": "2026-04-23T11:39:17.792Z",
+                    "updatedAt": "2026-04-23T11:39:17.792Z"
+                  },
+                  {
+                    "id": 40,
+                    "countryId": 20,
+                    "cityId": null,
+                    "regionSpecific": false,
+                    "vaccineId": 10,
+                    "vaccine": {
+                      "id": 10,
+                      "code": "measles",
+                      "name": "Measles, Mumps, Rubella (MMR)",
+                      "diseaseName": "Measles",
+                      "dosesRequired": 2,
+                      "minimumDaysBeforeTravel": 14
+                    },
+                    "requirement": "recommended",
+                    "circumstances": "All international travelers should be fully vaccinated. Cases rising worldwide.",
+                    "notes": null,
+                    "sourceUrl": "https://www.cdc.gov/measles/vaccines/index.html?CDC_AA_refVal=https%3A%2F%2Fwww.cdc.gov%2Fvaccines%2Fvpd%2Fmmr%2Fpublic%2Findex.html",
+                    "lastVerifiedAt": null,
+                    "createdAt": "2026-04-23T11:39:18.097Z",
+                    "updatedAt": "2026-04-23T11:39:18.097Z"
+                  },
+                  {
+                    "id": 41,
+                    "countryId": 20,
+                    "cityId": null,
+                    "regionSpecific": false,
+                    "vaccineId": 33,
+                    "vaccine": {
+                      "id": 33,
+                      "code": "chikungunya",
+                      "name": "Chikungunya",
+                      "diseaseName": "Chikungunya",
+                      "dosesRequired": 1,
+                      "minimumDaysBeforeTravel": 28
+                    },
+                    "requirement": "recommended",
+                    "circumstances": "Recommended for travelers ≥65 years who may spend ≥2 weeks in areas with mosquitoes, or staying ≥6 months.",
+                    "notes": null,
+                    "sourceUrl": "https://www.cdc.gov/chikungunya/about/index.html",
+                    "lastVerifiedAt": null,
+                    "createdAt": "2026-04-23T11:39:18.547Z",
+                    "updatedAt": "2026-04-23T11:39:18.547Z"
                   }
                 ]
               }
@@ -1082,9 +1236,9 @@
                   ],
                   "meta": {
                     "page": 1,
-                    "limit": 20,
+                    "limit": 1,
                     "total": 31,
-                    "totalPages": 2
+                    "totalPages": 31
                   }
                 }
               }

@@ -53,10 +53,10 @@ release dates, in UTC. Filter by tag, or subscribe with the RSS button.
   A `page` or `limit` below 1 now returns `400` on every endpoint. Some
   endpoints returned `500` before.
 
-  ## Stricter numbers
+  ## Stricter ids
 
-  Ids and other numeric parameters must be plain decimal numbers. Values
-  such as `0x10` or `1e3` now return `400`.
+  Ids must be plain whole numbers, such as `20`. Values such as `0x10` or
+  `1e3` now return `400`.
 </Update>
 
 <Update label="October 23, 2026" description="API 0.92.0" tags={["API keys"]}>
