@@ -53,10 +53,13 @@ List endpoints return a paginated envelope:
 }
 ```
 
-| Query param | Default | Max | Notes |
-| --- | --- | --- | --- |
-| `page` | `1` | — | Starts at 1 |
-| `limit` | `20` | `100` | Items per page. The default is `10` on `/entry-requirements` and `/health-requirements` |
+| Query param | Default | Max |
+| --- | --- | --- |
+| `page` | `1` | None |
+| `limit` | `20` | `100` |
+
+`limit` is the number of items per page. Its default is `10` on
+`/entry-requirements` and `/health-requirements`.
 
 The countries and cities endpoints also return `hasNextPage` and
 `hasPreviousPage` in `meta`.
