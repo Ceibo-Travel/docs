@@ -1242,17 +1242,26 @@
           "page": { "type": "integer", "example": 1 },
           "limit": { "type": "integer", "example": 20 },
           "total": { "type": "integer", "example": 250 },
+          "totalPages": { "type": "integer", "example": 13 }
+        }
+      },
+      "PaginationMetaWithFlags": {
+        "type": "object",
+        "required": [
+          "page",
+          "limit",
+          "total",
+          "totalPages",
+          "hasNextPage",
+          "hasPreviousPage"
+        ],
+        "properties": {
+          "page": { "type": "integer", "example": 1 },
+          "limit": { "type": "integer", "example": 20 },
+          "total": { "type": "integer", "example": 250 },
           "totalPages": { "type": "integer", "example": 13 },
-          "hasNextPage": {
-            "type": "boolean",
-            "description": "Returned by `GET /countries`, `GET /cities`, and `GET /cities/nearby` only.",
-            "example": true
-          },
-          "hasPreviousPage": {
-            "type": "boolean",
-            "description": "Returned by `GET /countries`, `GET /cities`, and `GET /cities/nearby` only.",
-            "example": false
-          }
+          "hasNextPage": { "type": "boolean", "example": true },
+          "hasPreviousPage": { "type": "boolean", "example": false }
         }
       },
       "PaginatedCountries": {
@@ -1263,7 +1272,7 @@
             "type": "array",
             "items": { "$ref": "#/components/schemas/Country" }
           },
-          "meta": { "$ref": "#/components/schemas/PaginationMeta" }
+          "meta": { "$ref": "#/components/schemas/PaginationMetaWithFlags" }
         }
       },
       "PaginatedCities": {
@@ -1274,7 +1283,7 @@
             "type": "array",
             "items": { "$ref": "#/components/schemas/City" }
           },
-          "meta": { "$ref": "#/components/schemas/PaginationMeta" }
+          "meta": { "$ref": "#/components/schemas/PaginationMetaWithFlags" }
         }
       },
       "PaginatedEntryRequirements": {
