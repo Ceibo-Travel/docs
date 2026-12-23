@@ -520,6 +520,11 @@
                       "visaApplicationUrl": null,
                       "visaProcessingDays": null,
                       "lastVerifiedAt": null,
+                      "verification": {
+                        "status": "unverified",
+                        "lastVerifiedAt": null,
+                        "sourceUrl": "https://www.gov.br/mre/pt-br/assuntos/portal-consular/qgrv-simples-ing-15jan26.pdf"
+                      },
                       "createdAt": "2026-04-07T18:07:51.371Z",
                       "updatedAt": "2026-04-07T18:07:51.371Z"
                     }
@@ -621,6 +626,11 @@
                     "visaApplicationUrl": null,
                     "visaProcessingDays": null,
                     "lastVerifiedAt": "2026-08-25T12:09:38.701Z",
+                    "verification": {
+                      "status": "verified",
+                      "lastVerifiedAt": "2026-08-25T12:09:38.701Z",
+                      "sourceUrl": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX%3A02018R1806-20251230"
+                    },
                     "createdAt": "2026-04-01T13:17:23.191Z",
                     "updatedAt": "2026-04-01T13:17:23.191Z"
                   },
@@ -712,6 +722,11 @@
                   "visaApplicationUrl": "https://tramites.minrel.gov.cl/",
                   "visaProcessingDays": 20,
                   "lastVerifiedAt": null,
+                  "verification": {
+                    "status": "unverified",
+                    "lastVerifiedAt": null,
+                    "sourceUrl": "https://www.consulado.gob.cl/cuadro-de-visas-y-aranceles-de-chile"
+                  },
                   "createdAt": "2026-01-21T15:26:00.458Z",
                   "updatedAt": "2026-08-12T19:27:45.612Z"
                 }
@@ -793,6 +808,11 @@
                   "visaApplicationUrl": null,
                   "visaProcessingDays": null,
                   "lastVerifiedAt": "2026-08-25T12:09:38.701Z",
+                  "verification": {
+                    "status": "verified",
+                    "lastVerifiedAt": "2026-08-25T12:09:38.701Z",
+                    "sourceUrl": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX%3A02018R1806-20251230"
+                  },
                   "createdAt": "2026-04-01T13:17:23.191Z",
                   "updatedAt": "2026-04-01T13:17:23.191Z"
                 }
@@ -920,6 +940,11 @@
                     "notes": "Recommended if visiting Iguazu Falls or northern jungle regions near Brazil/Paraguay borders",
                     "sourceUrl": null,
                     "lastVerifiedAt": "2025-10-28T15:22:09.483Z",
+                    "verification": {
+                      "status": "unverified",
+                      "lastVerifiedAt": "2025-10-28T15:22:09.483Z",
+                      "sourceUrl": null
+                    },
                     "createdAt": "2025-10-28T15:22:09.483Z",
                     "updatedAt": "2025-10-28T15:22:09.483Z"
                   },
@@ -942,6 +967,11 @@
                     "notes": null,
                     "sourceUrl": "https://www.cdc.gov/covid/index.html",
                     "lastVerifiedAt": null,
+                    "verification": {
+                      "status": "unverified",
+                      "lastVerifiedAt": null,
+                      "sourceUrl": "https://www.cdc.gov/covid/index.html"
+                    },
                     "createdAt": "2026-04-23T11:39:16.492Z",
                     "updatedAt": "2026-04-23T11:39:16.492Z"
                   },
@@ -964,6 +994,11 @@
                     "notes": null,
                     "sourceUrl": "https://www.cdc.gov/hepatitis-a/index.html",
                     "lastVerifiedAt": null,
+                    "verification": {
+                      "status": "unverified",
+                      "lastVerifiedAt": null,
+                      "sourceUrl": "https://www.cdc.gov/hepatitis-a/index.html"
+                    },
                     "createdAt": "2026-04-23T11:39:16.840Z",
                     "updatedAt": "2026-04-23T11:39:16.840Z"
                   },
@@ -986,6 +1021,11 @@
                     "notes": null,
                     "sourceUrl": "https://www.cdc.gov/hepatitis-b/about/index.html",
                     "lastVerifiedAt": null,
+                    "verification": {
+                      "status": "unverified",
+                      "lastVerifiedAt": null,
+                      "sourceUrl": "https://www.cdc.gov/hepatitis-b/about/index.html"
+                    },
                     "createdAt": "2026-04-23T11:39:17.143Z",
                     "updatedAt": "2026-04-23T11:39:17.143Z"
                   },
@@ -1008,6 +1048,11 @@
                     "notes": null,
                     "sourceUrl": "https://www.cdc.gov/typhoid-fever/about/index.html",
                     "lastVerifiedAt": null,
+                    "verification": {
+                      "status": "unverified",
+                      "lastVerifiedAt": null,
+                      "sourceUrl": "https://www.cdc.gov/typhoid-fever/about/index.html"
+                    },
                     "createdAt": "2026-04-23T11:39:17.481Z",
                     "updatedAt": "2026-04-23T11:39:17.481Z"
                   },
@@ -1030,6 +1075,11 @@
                     "notes": null,
                     "sourceUrl": "https://www.cdc.gov/rabies/about/index.html",
                     "lastVerifiedAt": null,
+                    "verification": {
+                      "status": "unverified",
+                      "lastVerifiedAt": null,
+                      "sourceUrl": "https://www.cdc.gov/rabies/about/index.html"
+                    },
                     "createdAt": "2026-04-23T11:39:17.792Z",
                     "updatedAt": "2026-04-23T11:39:17.792Z"
                   },
@@ -1052,6 +1102,11 @@
                     "notes": null,
                     "sourceUrl": "https://www.cdc.gov/measles/vaccines/index.html?CDC_AA_refVal=https%3A%2F%2Fwww.cdc.gov%2Fvaccines%2Fvpd%2Fmmr%2Fpublic%2Findex.html",
                     "lastVerifiedAt": null,
+                    "verification": {
+                      "status": "unverified",
+                      "lastVerifiedAt": null,
+                      "sourceUrl": "https://www.cdc.gov/measles/vaccines/index.html?CDC_AA_refVal=https%3A%2F%2Fwww.cdc.gov%2Fvaccines%2Fvpd%2Fmmr%2Fpublic%2Findex.html"
+                    },
                     "createdAt": "2026-04-23T11:39:18.097Z",
                     "updatedAt": "2026-04-23T11:39:18.097Z"
                   },
@@ -1074,6 +1129,11 @@
                     "notes": null,
                     "sourceUrl": "https://www.cdc.gov/chikungunya/about/index.html",
                     "lastVerifiedAt": null,
+                    "verification": {
+                      "status": "unverified",
+                      "lastVerifiedAt": null,
+                      "sourceUrl": "https://www.cdc.gov/chikungunya/about/index.html"
+                    },
                     "createdAt": "2026-04-23T11:39:18.547Z",
                     "updatedAt": "2026-04-23T11:39:18.547Z"
                   }
@@ -1139,6 +1199,11 @@
                   "notes": "Recommended if visiting Iguazu Falls or northern jungle regions near Brazil/Paraguay borders",
                   "sourceUrl": null,
                   "lastVerifiedAt": "2025-10-28T15:22:09.483Z",
+                  "verification": {
+                    "status": "unverified",
+                    "lastVerifiedAt": "2025-10-28T15:22:09.483Z",
+                    "sourceUrl": null
+                  },
                   "createdAt": "2025-10-28T15:22:09.483Z",
                   "updatedAt": "2025-10-28T15:22:09.483Z"
                 }
@@ -1644,8 +1709,34 @@
             "format": "date-time",
             "description": "When the rule was last checked against its source. `null` if it has no recorded check."
           },
+          "verification": {
+            "allOf": [{ "$ref": "#/components/schemas/Verification" }],
+            "description": "Trust block for the whole answer: whether Ceibo checked it against an official page, when, and which page. An answer built from two rules is `verified` only when both are."
+          },
           "createdAt": { "type": "string", "format": "date-time" },
           "updatedAt": { "type": "string", "format": "date-time" }
+        }
+      },
+      "Verification": {
+        "type": "object",
+        "description": "Whether Ceibo checked a rule against an official page. Cite `sourceUrl` and `lastVerifiedAt` when you show the rule, and present an `unverified` rule as unconfirmed, not as \"no requirement\".",
+        "required": ["status", "lastVerifiedAt", "sourceUrl"],
+        "properties": {
+          "status": {
+            "type": "string",
+            "enum": ["verified", "unverified"],
+            "description": "`verified` when the rule has both a check date and an official source page. Otherwise `unverified`.",
+            "example": "verified"
+          },
+          "lastVerifiedAt": {
+            "type": ["string", "null"],
+            "format": "date-time",
+            "description": "When the rule was last checked against its source. `null` if it has no recorded check."
+          },
+          "sourceUrl": {
+            "type": ["string", "null"],
+            "description": "The official page the rule was read from. `null` when none is stored."
+          }
         }
       },
       "PersonalizedEntryRequirements": {
@@ -1769,6 +1860,10 @@
             "type": ["string", "null"],
             "format": "date-time",
             "description": "When the requirement was last checked against its source. `null` if it has no recorded check."
+          },
+          "verification": {
+            "allOf": [{ "$ref": "#/components/schemas/Verification" }],
+            "description": "Trust block: whether Ceibo checked this requirement against an official page, when, and which page."
           },
           "createdAt": { "type": "string", "format": "date-time" },
           "updatedAt": { "type": "string", "format": "date-time" }

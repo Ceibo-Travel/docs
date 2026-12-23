@@ -54,7 +54,12 @@ the passport country in `applicabilityContext`. This one is shortened:
     "documentValidity": { "minimumDays": 180 },
     "proofOfFunds": "recommended",
     "returnTicket": "recommended",
-    "lastVerifiedAt": "2026-08-25T12:09:38.701Z"
+    "lastVerifiedAt": "2026-08-25T12:09:38.701Z",
+    "verification": {
+      "status": "verified",
+      "lastVerifiedAt": "2026-08-25T12:09:38.701Z",
+      "sourceUrl": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX%3A02018R1806-20251230"
+    }
   },
   "applicabilityContext": {
     "isFromMercosur": true,
@@ -122,16 +127,39 @@ that apply to the whole country.
 Each row includes the basic vaccine data. Full details, such as boosters
 and immunity duration, are at `/vaccines`.
 
-## Data freshness
+## Verification and data freshness
 
-`lastVerifiedAt` says when a requirement was last checked against its
-source. It is `null` when there is no recorded check. To list entry
-requirements never checked, or last checked more than six months ago,
-call `/entry-requirements?stale=true`.
+Every entry requirement and health requirement has a `verification`
+block:
 
-Show `lastVerifiedAt` to your users, along with the official links in
-`sourceUrl` and `officialWebsiteUrl`, and tell them to confirm with the
-official source before booking.
+```json
+"verification": {
+  "status": "verified",
+  "lastVerifiedAt": "2026-08-25T12:09:38.701Z",
+  "sourceUrl": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX%3A02018R1806-20251230"
+}
+```
+
+- `status` is `verified` when the rule has both a check date and an
+  official source page. Otherwise it is `unverified`.
+- `lastVerifiedAt` says when the rule was last checked against its
+  source. It is `null` when there is no recorded check.
+- `sourceUrl` is the official page the rule was read from. It is `null`
+  when none is stored.
+
+Present an `unverified` rule as unconfirmed. It doesn't mean there is no
+requirement. A `verified` rule can still be old, so check
+`lastVerifiedAt` if freshness matters to you.
+
+The older `lastVerifiedAt` and `sourceUrl` fields on the requirement
+have the same values and are still returned.
+
+To list entry requirements never checked, or last checked more than six
+months ago, call `/entry-requirements?stale=true`.
+
+Show the status and `lastVerifiedAt` to your users, along with the
+official links in `sourceUrl` and `officialWebsiteUrl`, and tell them to
+confirm with the official source before booking.
 
 ## Useful sequences
 
