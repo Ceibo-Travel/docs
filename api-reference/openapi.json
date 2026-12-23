@@ -544,7 +544,7 @@
     "/entry-requirements/personalized": {
       "get": {
         "summary": "Get personalized entry requirements",
-        "description": "Returns the rule that applies to a traveler with a `fromCountryId` passport visiting `toCountryId`. It considers rules for each country and for the groups they belong to, such as Mercosur or the Schengen Area, and falls back to the destination's general rule. Fields the matched rule leaves empty are filled from the general rule when there is one. Returns `404` when no rule covers the pair. On the Free plan you get 100 calls per month to try it; after that this endpoint returns `403` with `errorCode` `PLAN_UPGRADE_REQUIRED` until the next month or until you upgrade. Growth and Business include it. Trial calls also count toward your monthly requests.",
+        "description": "Returns the rule that applies to a traveler with a `fromCountryId` passport visiting `toCountryId`. It considers rules for each country and for the groups they belong to, such as Mercosur or the Schengen Area, and falls back to the destination's general rule. Fields the matched rule leaves empty are filled from the general rule when there is one. Returns `404` when no rule covers the pair. On the Free plan you get 100 calls per month to try it; after that this endpoint returns `403` with `errorCode` `PLAN_UPGRADE_REQUIRED` until the next month or until you upgrade. Growth and Business include it. Trial calls also count toward your monthly requests; a refused call doesn't.",
         "parameters": [
           {
             "name": "fromCountryId",

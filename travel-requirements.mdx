@@ -46,7 +46,8 @@ curl "https://api.ceibo.me/v1/entry-requirements/personalized?fromCountryId=20&t
   `X-Ceibo-Trial-Remaining` header. After the 100th call the endpoint
   returns `403` with `errorCode` `PLAN_UPGRADE_REQUIRED` and an
   `upgradeUrl`, until the next month or until you upgrade. Trial calls
-  also count toward your 1,000 monthly requests. The general endpoints,
+  also count toward your 1,000 monthly requests; a refused call doesn't.
+  The general endpoints,
   [`/entry-requirements`](/api-reference/endpoint/list-entry-requirements)
   and
   [`/entry-requirements/by-destination/{id}`](/api-reference/endpoint/entry-requirements-by-destination),
