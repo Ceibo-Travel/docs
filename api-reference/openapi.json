@@ -1725,7 +1725,7 @@
           "status": {
             "type": "string",
             "enum": ["verified", "unverified"],
-            "description": "`verified` when the rule has both a check date and an official source page. Otherwise `unverified`.",
+            "description": "`verified` when the rule has both a check date and an official source page. Otherwise `unverified`. An answer that combines two rules is `verified` only when both are, so it can be `unverified` and still carry a date and a source.",
             "example": "verified"
           },
           "lastVerifiedAt": {

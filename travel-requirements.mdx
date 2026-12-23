@@ -147,6 +147,11 @@ block:
 - `sourceUrl` is the official page the rule was read from. It is `null`
   when none is stored.
 
+A personalized answer can combine two rules: the one for your passport
+and the destination's rule for everyone. It is `verified` only when both
+have a check date and a source. So an answer can be `unverified` and
+still carry a date and a source: that source backs only part of it.
+
 Present an `unverified` rule as unconfirmed. It doesn't mean there is no
 requirement. A `verified` rule can still be old, so check
 `lastVerifiedAt` if freshness matters to you.
