@@ -544,7 +544,7 @@
     "/entry-requirements/personalized": {
       "get": {
         "summary": "Get personalized entry requirements",
-        "description": "Returns the rule that applies to a traveler with a `fromCountryId` passport visiting `toCountryId`. It considers rules for each country and for the groups they belong to, such as Mercosur or the Schengen Area, and falls back to the destination's general rule. Fields the matched rule leaves empty are filled from the general rule when there is one. Returns `404` when no rule covers the pair.",
+        "description": "Returns the rule that applies to a traveler with a `fromCountryId` passport visiting `toCountryId`. It considers rules for each country and for the groups they belong to, such as Mercosur or the Schengen Area, and falls back to the destination's general rule. Fields the matched rule leaves empty are filled from the general rule when there is one. Returns `404` when no rule covers the pair. On the Free plan you get 100 calls per month to try it; after that this endpoint returns `403` with `errorCode` `PLAN_UPGRADE_REQUIRED` until the next month or until you upgrade. Growth and Business include it. Trial calls also count toward your monthly requests.",
         "parameters": [
           {
             "name": "fromCountryId",
@@ -580,6 +580,13 @@
         "responses": {
           "200": {
             "description": "Applicable requirement plus context.",
+            "headers": {
+              "X-Ceibo-Trial-Remaining": {
+                "description": "Free plan only: trial calls of this endpoint left this month.",
+                "schema": { "type": "integer", "minimum": 0 },
+                "example": 99
+              }
+            },
             "content": {
               "application/json": {
                 "schema": {
@@ -635,7 +642,35 @@
             }
           },
           "400": { "$ref": "#/components/responses/BadRequest" },
-          "403": { "$ref": "#/components/responses/Forbidden" },
+          "403": {
+            "description": "Missing, unknown, or revoked API key (gateway body `{\"message\": \"Forbidden\"}`), or a Free plan key that used its 100 trial calls this month (error envelope, `errorCode` `PLAN_UPGRADE_REQUIRED`).",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "oneOf": [
+                    { "$ref": "#/components/schemas/Error" },
+                    { "$ref": "#/components/schemas/GatewayError" }
+                  ]
+                },
+                "example": {
+                  "statusCode": 403,
+                  "error": "Forbidden",
+                  "message": "This endpoint is included in the Growth plan. Your Free plan's 100 trial calls for this month are used up. Upgrade at https://developer.ceibo.me/#pricing",
+                  "timestamp": "2026-12-23T17:00:00.000Z",
+                  "path": "/v1/entry-requirements/personalized",
+                  "errorCode": "PLAN_UPGRADE_REQUIRED",
+                  "data": {
+                    "feature": "personalized-entry-requirements",
+                    "requiredPlan": "growth",
+                    "used": 100,
+                    "limit": 100,
+                    "periodEnd": "2027-01-01T00:00:00.000Z",
+                    "upgradeUrl": "https://developer.ceibo.me/#pricing"
+                  }
+                }
+              }
+            }
+          },
           "404": { "$ref": "#/components/responses/NotFound" },
           "429": { "$ref": "#/components/responses/RateLimited" },
           "500": { "$ref": "#/components/responses/ServerError" },
@@ -1901,7 +1936,7 @@
           },
           "data": {
             "type": "object",
-            "description": "Extra context for the error. On a monthly quota `429`: `used`, `limit`, `periodStart`, and `periodEnd`.",
+            "description": "Extra context for the error. On a monthly quota `429`: `used`, `limit`, `periodStart`, and `periodEnd`. On a `403` `PLAN_UPGRADE_REQUIRED`: `feature`, `requiredPlan`, `used` and `limit` (trial calls this month), `periodEnd`, and `upgradeUrl`.",
             "additionalProperties": true
           }
         }

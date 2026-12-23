@@ -9,6 +9,26 @@ This page lists changes that affect how you use the API. Dates are the
 release dates, in UTC. Filter by tag, or subscribe with the RSS button.
 
 <Update
+  label="December 2026"
+  description="API release pending"
+  tags={["Entry requirements", "Limits"]}
+  rss={{
+    title: "Personalized entry requirements move to Growth",
+    description: "Personalized entry requirements are now part of the Growth and Business plans. Free accounts get 100 calls per month to try them, then a 403 with errorCode PLAN_UPGRADE_REQUIRED.",
+    date: "2026-12-23"
+  }}
+>
+  ## Personalized entry requirements move to Growth
+
+  `/entry-requirements/personalized` is now part of the Growth and
+  Business plans. Free accounts get 100 calls per month to try it. The
+  `X-Ceibo-Trial-Remaining` header shows how many are left. After that
+  the endpoint returns `403` with `errorCode` `PLAN_UPGRADE_REQUIRED`
+  and an `upgradeUrl`. The general entry-requirements endpoints stay on
+  every plan.
+</Update>
+
+<Update
   label="December 9, 2026"
   description="API 0.196.0"
   tags={["Cities"]}

@@ -39,6 +39,20 @@ curl "https://api.ceibo.me/v1/entry-requirements/personalized?fromCountryId=20&t
   -H "x-api-key: $CEIBO_API_KEY"
 ```
 
+<Note>
+  `/entry-requirements/personalized` is part of the **Growth** and
+  **Business** plans. On **Free** you get 100 calls per month to try it.
+  Each response tells you how many are left in the
+  `X-Ceibo-Trial-Remaining` header. After the 100th call the endpoint
+  returns `403` with `errorCode` `PLAN_UPGRADE_REQUIRED` and an
+  `upgradeUrl`, until the next month or until you upgrade. Trial calls
+  also count toward your 1,000 monthly requests. The general endpoints,
+  [`/entry-requirements`](/api-reference/endpoint/list-entry-requirements)
+  and
+  [`/entry-requirements/by-destination/{id}`](/api-reference/endpoint/entry-requirements-by-destination),
+  are on every plan.
+</Note>
+
 The response has the rule in `requirement`, and the country groups of
 the passport country in `applicabilityContext`. This one is shortened:
 
