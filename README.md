@@ -75,5 +75,5 @@ Endpoint pages are stubs — the body is rendered from
 
 ## Need help?
 
-- Email: [support@ceibo.me](mailto:support@ceibo.me)
+- Email: [hello@ceibo.me](mailto:hello@ceibo.me)
 - Mintlify docs: https://mintlify.com/docs

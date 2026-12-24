@@ -72,14 +72,22 @@ the passport country in `applicabilityContext`. This one is shortened:
     "toCountryGroupId": 3,
     "visaRequirementType": "visa_free",
     "maxStayDays": 90,
-    "documentValidity": { "minimumDays": 180 },
-    "proofOfFunds": "recommended",
-    "returnTicket": "recommended",
-    "lastVerifiedAt": "2026-08-25T12:09:38.701Z",
+    "passportValidity": {
+      "area": "schengen",
+      "ageArea": "schengen",
+      "minimumMonths": 3,
+      "countedFrom": "departure",
+      "maxAgeYears": 10,
+      "coveredNote": "schengen_short_stay"
+    },
+    "documentValidity": null,
+    "proofOfFunds": "required_may_ask",
+    "returnTicket": "required_may_ask",
+    "lastVerifiedAt": "2026-12-17T21:04:13.740Z",
     "verification": {
       "status": "verified",
-      "lastVerifiedAt": "2026-08-25T12:09:38.701Z",
-      "sourceUrl": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX%3A02018R1806-20251230"
+      "lastVerifiedAt": "2026-12-17T21:04:13.740Z",
+      "sourceUrl": "https://eur-lex.europa.eu/eli/reg/2016/399/2025-10-12/eng/pdf"
     }
   },
   "applicabilityContext": {
@@ -93,6 +101,23 @@ the passport country in `applicabilityContext`. This one is shortened:
 
 Here `toCountryId` is `null` because the rule covers the whole Schengen
 Area, which Spain belongs to.
+
+## Passport validity
+
+An entry requirement states how long the passport must stay valid in one
+of two fields:
+
+- `passportValidity` gives the rule in calendar months:
+  `minimumMonths`, counted from the date in `countedFrom` (`entry`,
+  `departure`, or `application`). `maxAgeYears` means the passport must
+  have been issued less than that many years before entry. In the
+  example, the passport must be valid for 3 months after leaving the
+  Schengen Area and be less than 10 years old on entry.
+- `documentValidity` is the older form, in days: `minimumDays`.
+
+A rule has one, both, or neither. When both are present, use
+`passportValidity`. When `area` is set, entry and departure mean entering
+and leaving the whole area, not one country.
 
 ## Translations
 
@@ -167,6 +192,10 @@ block:
   source. It is `null` when there is no recorded check.
 - `sourceUrl` is the official page the rule was read from. It is `null`
   when none is stored.
+
+Entry requirements can also have `visaCitation`, with the same three
+fields. It covers the visa category alone: the rule that supplies
+`visaRequirementType`. `verification` covers the whole answer.
 
 A personalized answer can combine two rules: the one for your passport
 and the destination's rule for everyone. It is `verified` only when both

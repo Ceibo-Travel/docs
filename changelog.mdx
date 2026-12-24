@@ -10,6 +10,32 @@ release dates, in UTC. Filter by tag, or subscribe with the RSS button.
 
 <Update
   label="December 24, 2026"
+  description="Documentation"
+  tags={["Entry requirements", "Limits"]}
+  rss={{
+    title: "Passport validity, visa citation and request rates in the reference",
+    description: "The reference now describes passportValidity and visaCitation on entry requirements, the requests per second of each plan, and which requests count toward the monthly quota. The API did not change.",
+    date: "2026-12-24"
+  }}
+>
+  ## Passport validity, visa citation and request rates in the reference
+
+  The API did not change. The reference now describes what it already
+  returns:
+
+  - Entry requirements have `passportValidity`, the passport validity rule
+    in calendar months, and `visaCitation`, the source and check date of
+    the visa category. See
+    [Passport validity](/travel-requirements#passport-validity).
+  - [Subscription tiers](/authentication#subscription-tiers) lists the
+    requests per second of each plan and which requests count toward the
+    monthly quota. A request that returns an error counts.
+  - Pay-as-you-go needs monthly billing.
+  - The support address is hello@ceibo.me.
+</Update>
+
+<Update
+  label="December 24, 2026"
   description="API 1.5.0"
   tags={["Entry requirements", "Limits"]}
   rss={{
