@@ -9,6 +9,26 @@ This page lists changes that affect how you use the API. Dates are the
 release dates, in UTC. Filter by tag, or subscribe with the RSS button.
 
 <Update
+  label="December 24, 2026"
+  description="API 1.4.0"
+  tags={["Entry requirements", "Health requirements"]}
+  rss={{
+    title: "Verification status on every requirement",
+    description: "Entry requirements and health requirements now include a verification block with status (verified or unverified), lastVerifiedAt and sourceUrl. Existing fields are unchanged.",
+    date: "2026-12-24"
+  }}
+>
+  ## Verification status on every requirement
+
+  Entry requirements and health requirements now include a
+  `verification` block with `status` (`verified` or `unverified`),
+  `lastVerifiedAt` and `sourceUrl`. A rule is `verified` when it has both
+  a check date and an official source page. Existing fields are
+  unchanged. See [Verification and data
+  freshness](/travel-requirements#verification-and-data-freshness).
+</Update>
+
+<Update
   label="December 9, 2026"
   description="API 0.196.0"
   tags={["Cities"]}
