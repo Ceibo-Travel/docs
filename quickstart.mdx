@@ -37,6 +37,11 @@ account to open the dashboard and create API keys.
 The public API lives at `https://api.ceibo.me/v1`. Authenticate every
 request with an `x-api-key` header.
 
+<Note>
+  A new API key can take about a minute to become active. If your first
+  request returns `403 Forbidden`, wait a minute and try again.
+</Note>
+
 <CodeGroup>
 
 ```bash cURL

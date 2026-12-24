@@ -10,6 +10,28 @@ release dates, in UTC. Filter by tag, or subscribe with the RSS button.
 
 <Update
   label="December 24, 2026"
+  description="API 1.5.0"
+  tags={["Entry requirements", "Limits"]}
+  rss={{
+    title: "Personalized entry requirements move to Growth",
+    description: "Growth and Business include personalized entry requirements. Free accounts get 100 trial calls per month that also count toward their monthly quota. Further calls return 403 PLAN_UPGRADE_REQUIRED.",
+    date: "2026-12-24"
+  }}
+>
+  ## Personalized entry requirements move to Growth
+
+  Growth and Business now include
+  [personalized entry requirements](/api-reference/endpoint/personalized-entry-requirements).
+  Free accounts get 100 trial calls per month across all API keys.
+  These calls also count toward your monthly quota. On Free, successful
+  responses show how many calls remain in `X-Ceibo-Trial-Remaining`.
+  Once you use all 100, further calls return `403` with
+  `errorCode` `PLAN_UPGRADE_REQUIRED` and an upgrade link in `data.upgradeUrl`.
+  General entry requirements remain available on every plan.
+</Update>
+
+<Update
+  label="December 24, 2026"
   description="API 1.4.0"
   tags={["Entry requirements", "Health requirements"]}
   rss={{

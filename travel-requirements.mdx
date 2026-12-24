@@ -39,6 +39,27 @@ curl "https://api.ceibo.me/v1/entry-requirements/personalized?fromCountryId=20&t
   -H "x-api-key: $CEIBO_API_KEY"
 ```
 
+<Note>
+  On `api.ceibo.me`, you need an API key. **Growth** and **Business**
+  include personalized entry requirements. On **Free**, all your keys
+  share 100 trial calls per month. Those calls also count toward your
+  1,000 monthly requests. Each successful Free trial response includes
+  the remaining count in `X-Ceibo-Trial-Remaining`.
+
+  Once you use all 100 calls, further requests return `403` with
+  `errorCode` `PLAN_UPGRADE_REQUIRED` until you
+  [upgrade](https://developer.ceibo.me/#pricing) or the next month starts.
+  You can find the upgrade link in `data.upgradeUrl`. These rejected
+  requests don't count toward your monthly quota.
+
+  In Ceibo’s travel apps, the lookup remains public without an API key.
+  The general endpoints,
+  [`/entry-requirements`](/api-reference/endpoint/list-entry-requirements)
+  and
+  [`/entry-requirements/by-destination/{id}`](/api-reference/endpoint/entry-requirements-by-destination),
+  are on every plan.
+</Note>
+
 The response has the rule in `requirement`, and the country groups of
 the passport country in `applicabilityContext`. This one is shortened:
 

@@ -103,6 +103,7 @@ Use `errorCode` in your code, not `message`: messages can change.
 | --- | --- | --- |
 | `400` | `VALIDATION_ERROR` | A parameter is missing, invalid, or unknown |
 | `400` | `BUSINESS_RULE_VIOLATION` | `page` or `limit` is out of range on some endpoints |
+| `403` | `PLAN_UPGRADE_REQUIRED` | You used all 100 monthly Free trial calls for personalized entry requirements. See `data.upgradeUrl` to upgrade. |
 | `404` | `RESOURCE_NOT_FOUND` | The resource does not exist, or no rule covers your query |
 | `429` | `RATE_LIMIT_EXCEEDED` | Monthly quota or request rate exceeded |
 | `500` | `SERVER_INTERNAL_ERROR` | Unexpected failure on our side |
