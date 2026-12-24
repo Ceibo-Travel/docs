@@ -40,13 +40,19 @@ curl "https://api.ceibo.me/v1/entry-requirements/personalized?fromCountryId=20&t
 ```
 
 <Note>
-  `/entry-requirements/personalized` is part of the **Growth** and
-  **Business** plans. On **Free** you get 100 calls per month to try it.
-  Each response tells you how many are left in the
-  `X-Ceibo-Trial-Remaining` header. After the 100th call the endpoint
-  returns `403` with `errorCode` `PLAN_UPGRADE_REQUIRED` and an
-  `upgradeUrl`, until the next month or until you upgrade. Trial calls
-  also count toward your 1,000 monthly requests; a refused call doesn't.
+  On `api.ceibo.me`, you need an API key. **Growth** and **Business**
+  include personalized entry requirements. On **Free**, all your keys
+  share 100 trial calls per month. Those calls also count toward your
+  1,000 monthly requests. Each successful Free trial response includes
+  the remaining count in `X-Ceibo-Trial-Remaining`.
+
+  Once you use all 100 calls, further requests return `403` with
+  `errorCode` `PLAN_UPGRADE_REQUIRED` until you
+  [upgrade](https://developer.ceibo.me/#pricing) or the next month starts.
+  You can find the upgrade link in `data.upgradeUrl`. These rejected
+  requests don't count toward your monthly quota.
+
+  In Ceibo’s travel apps, the lookup remains public without an API key.
   The general endpoints,
   [`/entry-requirements`](/api-reference/endpoint/list-entry-requirements)
   and
@@ -69,7 +75,12 @@ the passport country in `applicabilityContext`. This one is shortened:
     "documentValidity": { "minimumDays": 180 },
     "proofOfFunds": "recommended",
     "returnTicket": "recommended",
-    "lastVerifiedAt": "2026-08-25T12:09:38.701Z"
+    "lastVerifiedAt": "2026-08-25T12:09:38.701Z",
+    "verification": {
+      "status": "verified",
+      "lastVerifiedAt": "2026-08-25T12:09:38.701Z",
+      "sourceUrl": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX%3A02018R1806-20251230"
+    }
   },
   "applicabilityContext": {
     "isFromMercosur": true,
@@ -137,16 +148,44 @@ that apply to the whole country.
 Each row includes the basic vaccine data. Full details, such as boosters
 and immunity duration, are at `/vaccines`.
 
-## Data freshness
+## Verification and data freshness
 
-`lastVerifiedAt` says when a requirement was last checked against its
-source. It is `null` when there is no recorded check. To list entry
-requirements never checked, or last checked more than six months ago,
-call `/entry-requirements?stale=true`.
+Every entry requirement and health requirement has a `verification`
+block:
 
-Show `lastVerifiedAt` to your users, along with the official links in
-`sourceUrl` and `officialWebsiteUrl`, and tell them to confirm with the
-official source before booking.
+```json
+"verification": {
+  "status": "verified",
+  "lastVerifiedAt": "2026-08-25T12:09:38.701Z",
+  "sourceUrl": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX%3A02018R1806-20251230"
+}
+```
+
+- `status` is `verified` when the rule has both a check date and an
+  official source page. Otherwise it is `unverified`.
+- `lastVerifiedAt` says when the rule was last checked against its
+  source. It is `null` when there is no recorded check.
+- `sourceUrl` is the official page the rule was read from. It is `null`
+  when none is stored.
+
+A personalized answer can combine two rules: the one for your passport
+and the destination's rule for everyone. It is `verified` only when both
+have a check date and a source. So an answer can be `unverified` and
+still carry a date and a source: that source backs only part of it.
+
+Present an `unverified` rule as unconfirmed. It doesn't mean there is no
+requirement. A `verified` rule can still be old, so check
+`lastVerifiedAt` if freshness matters to you.
+
+The older `lastVerifiedAt` and `sourceUrl` fields on the requirement
+have the same values and are still returned.
+
+To list entry requirements never checked, or last checked more than six
+months ago, call `/entry-requirements?stale=true`.
+
+Show the status and `lastVerifiedAt` to your users, along with the
+official links in `sourceUrl` and `officialWebsiteUrl`, and tell them to
+confirm with the official source before booking.
 
 ## Useful sequences
 

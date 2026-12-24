@@ -68,8 +68,9 @@ backend, and have your backend call the API with the key.
 To replace a key without downtime:
 
 1. Create a new key in the dashboard.
-2. Deploy it to your server.
-3. Revoke the old key.
+2. Verify that the new key works. Activation can take about a minute.
+3. Deploy it to your server.
+4. Revoke the old key.
 
 If a key leaked, rotate it in the dashboard instead. Rotating creates a
 replacement with the same name and tier and revokes the old key
@@ -117,8 +118,8 @@ Your account's subscription sets the tier of all your keys.
   dashboard to keep going and pay for the extra requests.
 - Each tier also limits how many requests you can send per second.
 - [Personalized entry requirements](/api-reference/endpoint/personalized-entry-requirements)
-  are included in Growth and Business. Free gets 100 trial calls per
-  month, then `403` `PLAN_UPGRADE_REQUIRED`.
+  are included in Growth and Business. On Free, your account gets 100
+  trial calls per month. These calls count toward your monthly quota.
 
 See your current usage in the
 [developer dashboard](https://developer.ceibo.me).
@@ -137,11 +138,13 @@ with no `x-api-key` header, or with an unknown or revoked key, gets
 
 | Status | Cause |
 | --- | --- |
-| `403` | Missing, unknown, or revoked API key |
+| `403` | Missing, inactive, unknown, or revoked API key |
+| `403` with `PLAN_UPGRADE_REQUIRED` | You used all 100 Free trial calls for personalized entry requirements. Follow `data.upgradeUrl` to [upgrade](https://developer.ceibo.me/#pricing) or wait until next month. |
 | `429` | Monthly quota or request rate exceeded. See [Rate limit responses](/api-reference/introduction#rate-limit-responses) |
 
-A `403` with a valid key usually means the path is wrong, for example
-a missing `/v1` prefix.
+If a new key returns `403 Forbidden`, wait about a minute for activation
+and retry. If you still get the same response, check the key and the
+request path, including the `/v1` prefix.
 
 ### Developer dashboard endpoints
 
