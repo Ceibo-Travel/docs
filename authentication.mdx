@@ -113,9 +113,15 @@ Your account's subscription sets the tier of all your keys.
 - The limit is per account, not per key. All your keys share it, and
   creating a new key doesn't reset it.
 - The count resets on the first day of each month, at 00:00 UTC.
-- Growth and Business with monthly billing renew on the same date, so
-  each invoice covers the same month as your quota. Your first payment
-  covers only the days until the next first of the month.
+- New Growth and Business subscriptions with monthly billing renew on
+  the first of each month, so each invoice covers the same month as your
+  quota. Your first payment covers only the days until the first of the
+  next month, and the full monthly price is charged on that day.
+  Subscriptions started before this change keep their original renewal
+  day.
+- In the month you subscribe, your included requests are prorated to the
+  days left in it (never fewer than Free's 1,000), and pay-as-you-go
+  starts with your first full month.
 - Every request that reaches the API with a valid key counts, including
   one that returns an error such as `400` or `404`. A request the
   gateway rejects doesn't count: a `403` for a bad key, or a `429` for
