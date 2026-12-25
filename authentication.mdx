@@ -125,6 +125,12 @@ Your account's subscription sets the tier of all your keys.
   starts with your first full month. A subscription that renews on
   another day, such as one started in the last minutes of a month, gets
   the full monthly quota from the start.
+- If you cancel and your plan ends partway through a month, that month's
+  included requests are prorated to the days until it ends, starting as
+  soon as you cancel. Requests you already made that month count toward
+  the smaller amount, so you may get `429` sooner. Undoing the
+  cancellation restores the full amount within a few minutes. This
+  doesn't apply with pay-as-you-go on.
 - Every request that reaches the API with a valid key counts, including
   one that returns an error such as `400` or `404`. A request the
   gateway rejects doesn't count: a `403` for a bad key, or a `429` for
