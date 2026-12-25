@@ -68,7 +68,7 @@ backend, and have your backend call the API with the key.
 To replace a key without downtime:
 
 1. Create a new key in the dashboard.
-2. Verify that the new key works. Activation can take about a minute.
+2. Verify that the new key works. Activation can take a few minutes.
 3. Deploy it to your server.
 4. Revoke the old key.
 
@@ -104,19 +104,25 @@ Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6Ikp...
 
 Your account's subscription sets the tier of all your keys.
 
-| Tier | Requests per month | How to get it |
-| --- | --- | --- |
-| **Free** | 1,000 | Default for every signup |
-| **Growth** | 500,000 | Stripe checkout from the dashboard |
-| **Business** | 5,000,000 | Stripe checkout from the dashboard |
+| Tier | Requests per month | Requests per second, per key | How to get it |
+| --- | --- | --- | --- |
+| **Free** | 1,000 | 2, with bursts of up to 5 | Default for every signup |
+| **Growth** | 500,000 | 50, with bursts of up to 100 | Stripe checkout from the dashboard |
+| **Business** | 5,000,000 | 200, with bursts of up to 500 | Stripe checkout from the dashboard |
 
 - The limit is per account, not per key. All your keys share it, and
   creating a new key doesn't reset it.
 - The count resets on the first day of each month, at 00:00 UTC.
+- Every request that reaches the API with a valid key counts, including
+  one that returns an error such as `400` or `404`. A request the
+  gateway rejects doesn't count: a `403` for a bad key, or a `429` for
+  sending requests too fast.
 - When you reach the limit, requests return `429` until the reset. On
-  Growth and Business you can turn on **Pay-as-you-go** in the
-  dashboard to keep going and pay for the extra requests.
-- Each tier also limits how many requests you can send per second.
+  Growth and Business with monthly billing, you can turn on
+  **Pay-as-you-go** in the dashboard to keep going and pay for the extra
+  requests. Pay-as-you-go isn't available with annual billing.
+- If you send requests faster than your tier's rate, the gateway returns
+  `429`. See [Rate limit responses](/api-reference/introduction#rate-limit-responses).
 - [Personalized entry requirements](/api-reference/endpoint/personalized-entry-requirements)
   are included in Growth and Business. On Free, your account gets 100
   trial calls per month. These calls count toward your monthly quota.
@@ -142,7 +148,7 @@ with no `x-api-key` header, or with an unknown or revoked key, gets
 | `403` with `PLAN_UPGRADE_REQUIRED` | You used all 100 Free trial calls for personalized entry requirements. Follow `data.upgradeUrl` to [upgrade](https://developer.ceibo.me/#pricing) or wait until next month. |
 | `429` | Monthly quota or request rate exceeded. See [Rate limit responses](/api-reference/introduction#rate-limit-responses) |
 
-If a new key returns `403 Forbidden`, wait about a minute for activation
+If a new key returns `403 Forbidden`, wait a few minutes for activation
 and retry. If you still get the same response, check the key and the
 request path, including the `/v1` prefix.
 

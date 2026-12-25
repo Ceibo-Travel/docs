@@ -3,10 +3,10 @@
   "info": {
     "title": "Ceibo API",
     "description": "Travel data API: countries, cities, entry requirements, health requirements, and vaccines.",
-    "version": "1.0.0",
+    "version": "1.5.0",
     "contact": {
       "name": "Ceibo Support",
-      "email": "support@ceibo.me",
+      "email": "hello@ceibo.me",
       "url": "https://developer.ceibo.me"
     }
   },
@@ -605,16 +605,24 @@
                     "toCountryId": null,
                     "toCountryGroupId": 3,
                     "priority": 2,
-                    "documentValidity": { "minimumDays": 180 },
-                    "proofOfFunds": "recommended",
-                    "proofOfFundsDetails": "Proof of sufficient funds isn't legally required here, but it's a good idea to carry bank statements or cash in case an officer asks informally.",
+                    "passportValidity": {
+                      "area": "schengen",
+                      "ageArea": "schengen",
+                      "minimumMonths": 3,
+                      "countedFrom": "departure",
+                      "maxAgeYears": 10,
+                      "coveredNote": "schengen_short_stay"
+                    },
+                    "documentValidity": null,
+                    "proofOfFunds": "required_may_ask",
+                    "proofOfFundsDetails": "Border officers may ask you to show that you have enough money. In 2026, the minimum is €122.10 per person per day, and at least €1,098.90 per person in total, even for a short trip. You can show cash, traveler's checks, or a credit card with a bank statement. Bank letters and online statements are not accepted.",
                     "proofOfFundsAmountUsd": null,
-                    "proofOfFundsSourceUrl": "https://home-affairs.ec.europa.eu/policies/schengen/visa-policy/applying-schengen-visa_en",
+                    "proofOfFundsSourceUrl": "https://www.boe.es/buscar/act.php?id=BOE-A-2007-9608",
                     "proofOfFundsAmountLocal": null,
                     "proofOfFundsCurrencyId": null,
-                    "returnTicket": "recommended",
-                    "returnTicketDetails": "A return or onward ticket isn't legally required here, but it's worth having one on hand in case it's asked for informally.",
-                    "returnTicketSourceUrl": "https://home-affairs.ec.europa.eu/policies/schengen/visa-policy/applying-schengen-visa_en",
+                    "returnTicket": "required_may_ask",
+                    "returnTicketDetails": "Be ready to show a return or onward ticket at the border. Border officers may ask for it, and accepted evidence varies by country.",
+                    "returnTicketSourceUrl": "https://eur-lex.europa.eu/eli/reg/2016/399/2025-10-12/eng/pdf",
                     "healthInsurance": "recommended",
                     "healthInsuranceDetails": "Health insurance is recommended but not required for this destination. It's a good idea to have documentation available just in case. Tip: coverage may already be included in your health plan or some credit cards — check before buying a separate policy.",
                     "healthInsuranceCoverageUsd": null,
@@ -627,24 +635,32 @@
                     "proofOfAccommodationSourceUrl": "https://home-affairs.ec.europa.eu/policies/schengen/visa-policy/applying-schengen-visa_en",
                     "visaRequirementType": "visa_free",
                     "maxStayDays": 90,
-                    "generalNotes": null,
-                    "sourceUrl": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX%3A02018R1806-20251230",
+                    "generalNotes": "For a short tourist stay under the standard Schengen rules, your passport must have been issued within the 10 years before entry and remain valid for at least 3 months after your planned departure from the Schengen area (Schengen Borders Code, Art. 6).",
+                    "sourceUrl": "https://eur-lex.europa.eu/eli/reg/2016/399/2025-10-12/eng/pdf",
+                    "visaCitation": {
+                      "status": "verified",
+                      "sourceUrl": "https://eur-lex.europa.eu/eli/reg/2016/399/2025-10-12/eng/pdf",
+                      "lastVerifiedAt": "2026-12-17T21:04:13.740Z"
+                    },
+                    "verification": {
+                      "status": "verified",
+                      "lastVerifiedAt": "2026-12-17T21:04:13.740Z",
+                      "sourceUrl": "https://eur-lex.europa.eu/eli/reg/2016/399/2025-10-12/eng/pdf"
+                    },
                     "officialWebsiteUrl": "https://home-affairs.ec.europa.eu/policies/migration-and-asylum/eu-immigration-portal_en",
                     "visaApplicationUrl": null,
                     "visaProcessingDays": null,
-                    "lastVerifiedAt": "2026-08-25T12:09:38.701Z",
-                    "verification": {
-                      "status": "verified",
-                      "lastVerifiedAt": "2026-08-25T12:09:38.701Z",
-                      "sourceUrl": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX%3A02018R1806-20251230"
-                    },
+                    "lastVerifiedAt": "2026-12-17T21:04:13.740Z",
                     "createdAt": "2026-04-01T13:17:23.191Z",
-                    "updatedAt": "2026-04-01T13:17:23.191Z"
+                    "updatedAt": "2026-12-19T14:08:45.196Z"
                   },
                   "applicabilityContext": {
                     "isFromMercosur": true,
                     "countryGroups": [
-                      { "code": "mercosur", "name": "Mercosur" }
+                      {
+                        "code": "mercosur",
+                        "name": "Mercosur"
+                      }
                     ]
                   }
                 }
@@ -1651,6 +1667,64 @@
           "minimumDays": { "type": "integer", "example": 180 }
         }
       },
+      "PassportValidity": {
+        "type": "object",
+        "description": "Passport validity rule in calendar months. Every field is optional. Without `countedFrom` you can't work out an expiry deadline.",
+        "properties": {
+          "minimumMonths": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "Months the passport must remain valid, counted from `countedFrom`.",
+            "example": 3
+          },
+          "countedFrom": {
+            "type": "string",
+            "enum": ["entry", "departure", "application"],
+            "description": "The date the months are counted from: the day you enter, the day you leave, or the day you apply for the visa."
+          },
+          "maxAgeYears": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "The passport must have been issued less than this many years before entry.",
+            "example": 10
+          },
+          "area": {
+            "type": "string",
+            "enum": ["schengen"],
+            "description": "Set when the validity is counted for a whole travel area, not one country: entry is the first entry into the area and departure is the final exit from it."
+          },
+          "ageArea": {
+            "type": "string",
+            "enum": ["schengen"],
+            "description": "Set when `maxAgeYears` is counted at the first entry into the area."
+          },
+          "coveredNote": {
+            "type": "string",
+            "enum": ["schengen_short_stay"],
+            "description": "Names the standard rule these fields express in full. `schengen_short_stay` is the Schengen Borders Code rule for short stays."
+          }
+        }
+      },
+      "VisaCitation": {
+        "type": "object",
+        "required": ["status", "sourceUrl", "lastVerifiedAt"],
+        "properties": {
+          "status": {
+            "type": "string",
+            "enum": ["verified", "unverified"],
+            "description": "`verified` when the rule that supplies the visa category has both a check date and a source."
+          },
+          "sourceUrl": {
+            "type": "string",
+            "description": "The official page the visa category was read from."
+          },
+          "lastVerifiedAt": {
+            "type": ["string", "null"],
+            "format": "date-time",
+            "description": "When the visa category was last checked against its source. `null` if it has no recorded check."
+          }
+        }
+      },
       "EntryRequirement": {
         "type": "object",
         "required": [
@@ -1677,8 +1751,12 @@
             "minimum": 0,
             "description": "When several rules match, the one with the highest value wins. On a tie, the most specific rule wins."
           },
+          "passportValidity": {
+            "allOf": [{ "$ref": "#/components/schemas/PassportValidity" }],
+            "description": "How long the passport must stay valid, in calendar months. Absent when the rule has none. When both this and `documentValidity` are present, use this one."
+          },
           "documentValidity": {
-            "description": "Minimum passport validity.",
+            "description": "Older form of the passport validity rule, in days. `null` when the rule has none. It is independent of `passportValidity`: a rule can carry one, both or neither. When both are present, use `passportValidity`.",
             "anyOf": [
               { "$ref": "#/components/schemas/DocumentValidity" },
               { "type": "null" }
@@ -1743,6 +1821,13 @@
             "type": ["string", "null"],
             "format": "date-time",
             "description": "When the rule was last checked against its source. `null` if it has no recorded check."
+          },
+          "visaCitation": {
+            "description": "Evidence for the visa category only: the status, source, and check date of the rule that supplies `visaRequirementType`. The status of the whole answer is in `verification`. Absent or `null` when that rule has no source.",
+            "anyOf": [
+              { "$ref": "#/components/schemas/VisaCitation" },
+              { "type": "null" }
+            ]
           },
           "verification": {
             "allOf": [{ "$ref": "#/components/schemas/Verification" }],
