@@ -113,6 +113,24 @@ Your account's subscription sets the tier of all your keys.
 - The limit is per account, not per key. All your keys share it, and
   creating a new key doesn't reset it.
 - The count resets on the first day of each month, at 00:00 UTC.
+- New Growth and Business subscriptions with monthly billing renew on
+  the first of each month, so each invoice covers the same month as your
+  quota. Your first payment covers only the days until the first of the
+  next month, and the full monthly price is charged on that day.
+  Subscriptions started before this change keep their original renewal
+  day.
+- When your subscription renews on the first of the month, the month
+  you subscribe in is prorated: your included requests are the share of
+  the month left (never fewer than Free's 1,000), and pay-as-you-go
+  starts with your first full month. A subscription that renews on
+  another day, such as one started in the last minutes of a month, gets
+  the full monthly quota from the start.
+- If you cancel and your plan ends partway through a month, that month's
+  included requests are prorated to the days until it ends, starting as
+  soon as you cancel. Requests you already made that month count toward
+  the smaller amount, so you may get `429` sooner. Undoing the
+  cancellation restores the full amount within a few minutes. This
+  doesn't apply with pay-as-you-go on.
 - Every request that reaches the API with a valid key counts, including
   one that returns a client error such as `400` or `404`.
 - A request our API answers with a server error (`500` to `599`)
@@ -123,7 +141,10 @@ Your account's subscription sets the tier of all your keys.
 - When you reach the limit, requests return `429` until the reset. On
   Growth and Business with monthly billing, you can turn on
   **Pay-as-you-go** in the dashboard to keep going and pay for the extra
-  requests. Pay-as-you-go isn't available with annual billing.
+  requests. Pay-as-you-go isn't available with annual billing. If you
+  turn it on partway through a month, the requests you already made that
+  month count toward your included requests, and only the requests
+  beyond them are billed.
 - If you send requests faster than your tier's rate, the gateway returns
   `429`. See [Rate limit responses](/api-reference/introduction#rate-limit-responses).
 - [Personalized entry requirements](/api-reference/endpoint/personalized-entry-requirements)
