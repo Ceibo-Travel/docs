@@ -29,7 +29,9 @@ release dates, in UTC. Filter by tag, or subscribe with the RSS button.
     [Passport validity](/travel-requirements#passport-validity).
   - [Subscription tiers](/authentication#subscription-tiers) lists the
     requests per second of each plan and which requests count toward the
-    monthly quota. A request that returns an error counts.
+    monthly quota. A request that reaches the API and returns an error,
+    such as `400` or `404`, counts. A request the gateway rejects with
+    `403` or `429` doesn't.
   - Pay-as-you-go needs monthly billing.
   - The support address is hello@ceibo.me.
 </Update>
