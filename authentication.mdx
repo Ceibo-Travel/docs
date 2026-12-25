@@ -119,9 +119,12 @@ Your account's subscription sets the tier of all your keys.
   next month, and the full monthly price is charged on that day.
   Subscriptions started before this change keep their original renewal
   day.
-- With monthly billing, in the month you subscribe your included
-  requests are prorated to the days left in it (never fewer than Free's
-  1,000), and pay-as-you-go starts with your first full month.
+- When your subscription renews on the first of the month, the month
+  you subscribe in is prorated: your included requests are the share of
+  the month left (never fewer than Free's 1,000), and pay-as-you-go
+  starts with your first full month. A subscription that renews on
+  another day, such as one started in the last minutes of a month, gets
+  the full monthly quota from the start.
 - Every request that reaches the API with a valid key counts, including
   one that returns an error such as `400` or `404`. A request the
   gateway rejects doesn't count: a `403` for a bad key, or a `429` for
