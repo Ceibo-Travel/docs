@@ -124,8 +124,9 @@ and leaving the whole area, not one country.
 Send `locale` (for example `es` or `pt`) or `languageId` to get
 translated text in the entry and health requirement endpoints. Text with
 no published translation comes back untranslated. On `/personalized`, the
-response adds `translationMeta`, where `isFallback: true` means the rule
-itself has no published translation.
+response adds `translationMeta`, where `isFallback: true` means at least
+one text of the rule is in English because it is not available in the
+language you asked for.
 
 ## Enforcement levels
 
