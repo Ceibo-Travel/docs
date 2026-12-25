@@ -138,7 +138,10 @@ Your account's subscription sets the tier of all your keys.
 - When you reach the limit, requests return `429` until the reset. On
   Growth and Business with monthly billing, you can turn on
   **Pay-as-you-go** in the dashboard to keep going and pay for the extra
-  requests. Pay-as-you-go isn't available with annual billing.
+  requests. Pay-as-you-go isn't available with annual billing. If you
+  turn it on partway through a month, the requests you already made that
+  month count toward your included requests, and only the requests
+  beyond them are billed.
 - If you send requests faster than your tier's rate, the gateway returns
   `429`. See [Rate limit responses](/api-reference/introduction#rate-limit-responses).
 - [Personalized entry requirements](/api-reference/endpoint/personalized-entry-requirements)
