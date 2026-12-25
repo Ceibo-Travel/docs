@@ -9,6 +9,25 @@ This page lists changes that affect how you use the API. Dates are the
 release dates, in UTC. Filter by tag, or subscribe with the RSS button.
 
 <Update
+  label="December 25, 2026"
+  description="API"
+  tags={["Limits"]}
+  rss={{
+    title: "Server errors no longer count toward the monthly quota",
+    description: "A request our API answers with a 5xx server error no longer counts toward the monthly quota and is not billed as pay-as-you-go. Client errors such as 400 and 404 still count.",
+    date: "2026-12-25"
+  }}
+>
+  ## Server errors no longer count toward the monthly quota
+
+  A request our API answers with a server error (`500` to `599`) no
+  longer counts toward your monthly quota, and on pay-as-you-go it isn't billed.
+  The dashboard still shows it as a failed request. Client errors such as
+  `400` or `404` still count. See
+  [Subscription tiers](/authentication#subscription-tiers).
+</Update>
+
+<Update
   label="December 24, 2026"
   description="Documentation"
   tags={["Entry requirements", "Limits"]}

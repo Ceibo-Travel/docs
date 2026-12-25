@@ -114,9 +114,12 @@ Your account's subscription sets the tier of all your keys.
   creating a new key doesn't reset it.
 - The count resets on the first day of each month, at 00:00 UTC.
 - Every request that reaches the API with a valid key counts, including
-  one that returns an error such as `400` or `404`. A request the
-  gateway rejects doesn't count: a `403` for a bad key, or a `429` for
-  sending requests too fast.
+  one that returns a client error such as `400` or `404`.
+- A request our API answers with a server error (`500` to `599`)
+  doesn't count, and isn't billed as pay-as-you-go: those errors are
+  ours.
+- A request the gateway rejects doesn't count either: a `403` for a bad
+  key, or a `429` for sending requests too fast.
 - When you reach the limit, requests return `429` until the reset. On
   Growth and Business with monthly billing, you can turn on
   **Pay-as-you-go** in the dashboard to keep going and pay for the extra
