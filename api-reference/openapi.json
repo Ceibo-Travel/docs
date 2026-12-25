@@ -1756,7 +1756,7 @@
             "description": "How long the passport must stay valid, in calendar months. Absent when the rule has none. When both this and `documentValidity` are present, use this one."
           },
           "documentValidity": {
-            "description": "Older form of the passport validity rule, in days. `null` when the rule has none or states it in `passportValidity`.",
+            "description": "Older form of the passport validity rule, in days. `null` when the rule has none. It is independent of `passportValidity`: a rule can carry one, both or neither. When both are present, use `passportValidity`.",
             "anyOf": [
               { "$ref": "#/components/schemas/DocumentValidity" },
               { "type": "null" }
