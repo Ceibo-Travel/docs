@@ -200,7 +200,7 @@
           {
             "name": "isCapital",
             "in": "query",
-            "description": "Set to `true` to return only capital cities. Works only without `countryId` and `search`; ignored otherwise.",
+            "description": "Set to `true` to return only capital cities. You can combine it with `countryId` and `search`; `false` does not filter.",
             "required": false,
             "schema": { "type": "boolean" }
           },
@@ -225,7 +225,7 @@
           {
             "name": "include",
             "in": "query",
-            "description": "Set to `country` to add a `country` object to each city. Works only without `countryId` and `search`; ignored otherwise.",
+            "description": "Set to `country` to add a `country` object to each city.",
             "required": false,
             "schema": { "type": "string", "enum": ["country"] }
           },
@@ -333,6 +333,13 @@
             "required": true,
             "schema": { "type": "number", "minimum": 0.1, "maximum": 1000 },
             "example": 50
+          },
+          {
+            "name": "include",
+            "in": "query",
+            "description": "Set to `country` to add a `country` object to each city.",
+            "required": false,
+            "schema": { "type": "string", "enum": ["country"] }
           },
           {
             "name": "page",
@@ -886,7 +893,7 @@
           {
             "name": "countryId",
             "in": "query",
-            "description": "Destination country id. When set, the response is an array and `page`, `limit`, `sortBy`, and `sortOrder` are ignored.",
+            "description": "Destination country id. When set, the response is an array that is not paged or sorted.",
             "required": false,
             "schema": { "type": "integer" },
             "example": 20
@@ -908,7 +915,8 @@
                 "country_id",
                 "city_id",
                 "enforcement_level",
-                "created_at"
+                "created_at",
+                "verified_at"
               ],
               "default": "country_id"
             }
@@ -916,7 +924,7 @@
           {
             "name": "sortOrder",
             "in": "query",
-            "description": "Applies only together with `sortBy`. Defaults to `asc`.",
+            "description": "Requires `sortBy`; without it, the response is a `400`. Defaults to `asc`.",
             "required": false,
             "schema": { "type": "string", "enum": ["asc", "desc"] }
           },
@@ -1277,7 +1285,7 @@
           {
             "name": "q",
             "in": "query",
-            "description": "Text to match against the vaccine name, disease, and code. When it has text, the response is an array and the other parameters are ignored. An empty or blank value is ignored.",
+            "description": "Text to match against the vaccine name, disease, and code. When it has text, the response is an array that is not paged or sorted. An empty or blank value is ignored.",
             "required": false,
             "schema": { "type": "string" }
           },
@@ -1312,7 +1320,7 @@
           {
             "name": "sortOrder",
             "in": "query",
-            "description": "Applies only together with `sortBy`. Defaults to `asc`.",
+            "description": "Requires `sortBy`; without it, the response is a `400`. Defaults to `asc`.",
             "required": false,
             "schema": { "type": "string", "enum": ["asc", "desc"] }
           }
@@ -1525,7 +1533,7 @@
       },
       "CityCountry": {
         "type": "object",
-        "description": "Country of the city. Present only when you send `include=country` and it applies.",
+        "description": "Country of the city. Present only when you send `include=country`.",
         "required": ["id", "name", "iso2", "slug"],
         "properties": {
           "id": { "type": "integer", "example": 20 },
@@ -1890,7 +1898,7 @@
               "languageId": { "type": "integer" },
               "isFallback": {
                 "type": "boolean",
-                "description": "`true` when there is no published translation of this rule. Some text can still be translated."
+                "description": "`true` when at least one text of the rule is in English because it is not available in the requested language."
               }
             },
             "description": "Present only when you send `languageId` or `locale`."
