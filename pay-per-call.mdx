@@ -1,0 +1,168 @@
+---
+title: "Pay per call for AI agents"
+description: "Buy a single entry requirements lookup for US$0.01 in USDC on Base with x402. No account and no API key."
+icon: "coins"
+---
+
+An AI agent can buy one entry requirements lookup at a time, without a
+Ceibo account or an API key. It uses [x402](https://www.x402.org), an open
+protocol for paying over HTTP: the API answers `402 Payment Required` with
+the price, your client signs a payment, and the retry returns the answer.
+
+| | |
+| --- | --- |
+| **Price** | US$0.01 per lookup |
+| **Currency** | USDC |
+| **Network** | Base mainnet (`eip155:8453`) |
+| **Account or API key** | Not needed |
+| **Network fee (gas)** | Not charged to you |
+
+The price can change. The `402` response always states the current price,
+the network, and the address that receives the payment. Set a maximum price
+in your client.
+
+<Note>
+  For regular use from your own server, an [API key](/authentication) is
+  usually the better fit. It covers every endpoint and has a free tier.
+</Note>
+
+## Endpoint
+
+```http
+GET https://api.ceibo.me/v1/x402/entry-requirements/personalized
+```
+
+| Query parameter | Required | Description |
+| --- | --- | --- |
+| `fromCountryId` | Yes | Passport country: ISO 3166-1 alpha-2 code, such as `AR`, or a Ceibo country ID |
+| `toCountryId` | Yes | Destination country: ISO 3166-1 alpha-2 code, such as `ES`, or a Ceibo country ID |
+| `locale` | No | Language of the texts, such as `en`, `es`, or `pt-BR`. Default: `en` |
+
+The body is the same as in
+[Personalized entry requirements](/api-reference/endpoint/personalized-entry-requirements).
+This is the only endpoint you can pay for per call.
+
+## Example: Argentine passport to Spain
+
+<Steps>
+  <Step title="See the price">
+    Call the endpoint without a payment. This is free.
+
+    ```bash
+    curl -i "https://api.ceibo.me/v1/x402/entry-requirements/personalized?fromCountryId=AR&toCountryId=ES"
+    ```
+
+    The answer is `402 Payment Required`. Its `PAYMENT-REQUIRED` header is
+    Base64-encoded JSON with the price, the network, and the receiving
+    address.
+  </Step>
+  <Step title="Pay and get the answer">
+    An x402 client reads that header, signs the payment, and retries. You
+    need a wallet with USDC on Base.
+
+    ```bash
+    npm install @x402/fetch @x402/evm viem
+    ```
+
+    ```ts
+    import { wrapFetchWithPaymentFromConfig } from "@x402/fetch";
+    import { ExactEvmScheme } from "@x402/evm";
+    import { privateKeyToAccount } from "viem/accounts";
+
+    // Keep the key in a secrets manager and only a few dollars in the wallet.
+    const account = privateKeyToAccount(
+      process.env.WALLET_PRIVATE_KEY as `0x${string}`,
+    );
+
+    const MAX_PRICE = 10_000n; // US$0.01: USDC has 6 decimals
+
+    const fetchWithPayment = wrapFetchWithPaymentFromConfig(fetch, {
+      schemes: [
+        { network: "eip155:8453", client: new ExactEvmScheme(account) },
+      ],
+      // Refuse to pay more than you expect.
+      policies: [
+        (_version, options) =>
+          options.filter((option) => BigInt(option.amount) <= MAX_PRICE),
+      ],
+    });
+
+    const response = await fetchWithPayment(
+      "https://api.ceibo.me/v1/x402/entry-requirements/personalized?fromCountryId=AR&toCountryId=ES",
+    );
+    if (!response.ok) throw new Error(`Not answered: ${response.status}`);
+    const { requirement } = await response.json();
+    ```
+  </Step>
+</Steps>
+
+Part of the answer:
+
+```json
+{
+  "requirement": {
+    "visaRequirementType": "visa_free",
+    "maxStayDays": 90,
+    "proofOfFunds": "required_may_ask",
+    "returnTicket": "required_may_ask",
+    "healthInsurance": "recommended",
+    "customsDeclarationRequired": false,
+    "verification": {
+      "status": "verified",
+      "lastVerifiedAt": "2026-12-17T21:04:13.740Z",
+      "sourceUrl": "https://eur-lex.europa.eu/eli/reg/2016/399/2025-10-12/eng/pdf"
+    }
+  }
+}
+```
+
+The `PAYMENT-RESPONSE` header is your receipt: Base64-encoded JSON with the
+transaction hash. Keep it in case you need a refund.
+
+<Warning>
+  Call this endpoint from a server or an agent, not from a web page. The API
+  doesn't send CORS headers for third-party origins, so a browser can't
+  complete the payment.
+</Warning>
+
+## Responses and what you pay
+
+You pay only when you get an answer.
+
+| Status | Meaning | Charged |
+| --- | --- | --- |
+| `200` | The answer, with the receipt in `PAYMENT-RESPONSE` | Yes |
+| `400` | A parameter is missing or a country isn't valid | No |
+| `402` | No payment was sent, or the payment wasn't accepted or collected | No |
+| `404` | We have no rule for that passport and destination | No |
+| `405` | Only `GET` is supported | No |
+| `429` | Too many requests. Wait the seconds in `Retry-After` | No |
+| `502`, `503` | Payments are unavailable. Try again later | No |
+| Other `5xx` | Our error | No |
+
+In rare cases a payment reaches the blockchain after our API stopped waiting
+for it. If you see the transfer in your wallet but didn't get a `200`,
+[ask for a refund](#refunds).
+
+## Refunds
+
+Payments are final on the blockchain, so refunds aren't automatic. We review
+them by hand. Write to [hello@ceibo.me](mailto:hello@ceibo.me) if you were
+charged and didn't get an answer, were charged twice for one request, or got
+an answer that was wrong.
+
+Include the transaction hash, the date, and the two countries. We send
+approved refunds in USDC on Base to the wallet that paid.
+
+## What we store
+
+For each payment we store the date, network, amount, transaction hash, and
+wallet address. We don't store which countries you looked up next to your
+payment.
+
+## Before you rely on an answer
+
+Entry rules change without notice, and the border officer has the final
+decision. Check `verification.status` and `verification.lastVerifiedAt`, and
+confirm with the official source in `sourceUrl` or a consulate before
+traveling. This isn't legal advice.
